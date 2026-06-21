@@ -1,0 +1,185 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row g-4">
+    
+    <!-- Sidebar Navigation -->
+    <div class="col-lg-3">
+      <div class="card card-glass p-4 border-0 mb-4 text-center">
+        <div class="position-relative d-inline-block mx-auto mb-3">
+          <img src="<%= user.profileImage || '/static/uploads/profiles/default-avatar.png' %>" class="avatar-large" alt="<%= user.name %>" onerror="this.src='/static/uploads/profiles/default-avatar.png'">
+        </div>
+        <h4 class="font-outfit fw-bold mb-1 text-light"><%= user.name %></h4>
+        <span class="badge bg-secondary mb-3"><%= user.role.toUpperCase() %></span>
+        <div class="d-flex align-items-center justify-content-center gap-2 text-warning mb-4">
+          <i class="fa-solid fa-crown"></i>
+          <span class="fw-bold font-outfit"><%= stats.loyaltyPoints %> Loyalty Points</span>
+        </div>
+        <hr class="border-secondary my-3">
+        <div class="list-group list-group-flush text-start">
+          <a href="/dashboard" class="list-group-item list-group-item-action bg-transparent border-0 text-warning fw-semibold"><i class="fa-solid fa-gauge me-3 text-warning"></i>Overview</a>
+          <a href="/dashboard/profile" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-user-pen me-3"></i>Edit Profile</a>
+          <a href="/dashboard/addresses" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-map-pin me-3"></i>Manage Addresses</a>
+          <a href="/dashboard/wishlist" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-heart me-3"></i>My Wishlist</a>
+          <a href="/dashboard/tickets" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-envelope me-3"></i>Support Tickets</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="col-lg-9">
+      
+      <!-- Welcome Header -->
+      <div class="row align-items-center mb-4">
+        <div class="col-md-8 text-center text-md-start mb-3 mb-md-0">
+          <h1 class="font-outfit fw-bold mb-1">Welcome back, <%= user.name %>!</h1>
+          <p class="text-muted mb-0">Monitor your orders, table reservations, and support inquiries here.</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <div class="d-flex justify-content-md-end gap-2">
+            <a href="/menu" class="btn btn-warning rounded-pill px-4"><i class="fa-solid fa-basket-shopping me-1"></i> Order Now</a>
+            <a href="/reservations/book" class="btn btn-outline-warning rounded-pill px-4"><i class="fa-solid fa-chair me-1"></i> Book Table</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Statistics Widgets -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-3">
+          <div class="card card-glass p-3 text-center">
+            <div class="text-warning fs-3 mb-1"><i class="fa-solid fa-box-archive"></i></div>
+            <h6 class="text-muted small mb-1">Total Orders</h6>
+            <h3 class="font-outfit fw-bold mb-0"><%= stats.ordersCount %></h3>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card card-glass p-3 text-center">
+            <div class="text-info fs-3 mb-1"><i class="fa-solid fa-calendar-days"></i></div>
+            <h6 class="text-muted small mb-1">Table Bookings</h6>
+            <h3 class="font-outfit fw-bold mb-0"><%= stats.reservationsCount %></h3>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card card-glass p-3 text-center">
+            <div class="text-danger fs-3 mb-1"><i class="fa-solid fa-heart"></i></div>
+            <h6 class="text-muted small mb-1">Wishlisted Items</h6>
+            <h3 class="font-outfit fw-bold mb-0"><%= stats.wishlistCount %></h3>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card card-glass p-3 text-center">
+            <div class="text-success fs-3 mb-1"><i class="fa-solid fa-coins"></i></div>
+            <h6 class="text-muted small mb-1">Loyalty Points</h6>
+            <h3 class="font-outfit fw-bold mb-0"><%= stats.loyaltyPoints %></h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders panel -->
+      <div class="card card-glass p-4 mb-4">
+        <h4 class="font-outfit fw-bold text-warning mb-4"><i class="fa-solid fa-receipt me-2 text-warning"></i> Recent Orders</h4>
+        <% if (orders && orders.length > 0) { %>
+          <div class="table-responsive">
+            <table class="table table-glass align-middle">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% orders.forEach(order => { %>
+                  <tr>
+                    <td class="fw-bold text-light"><%= order.orderId %></td>
+                    <td><%= new Date(order.createdAt).toLocaleDateString('en-IN', { dateStyle: 'medium' }) %></td>
+                    <td class="text-muted small text-truncate" style="max-width: 200px;">
+                      <%= order.items.map(i => `${i.quantity}x ${i.name}`).join(', ') %>
+                    </td>
+                    <td class="fw-bold text-warning">₹<%= order.total %></td>
+                    <td>
+                      <span class="badge-<%= order.orderStatus %>">
+                        <%= order.orderStatus.replace(/_/g, ' ') %>
+                      </span>
+                    </td>
+                    <td class="text-end">
+                      <a href="/orders/orders/<%= order._id %>" class="btn btn-outline-warning btn-sm rounded-pill px-3">Track <i class="fa-solid fa-route ms-1"></i></a>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <div class="text-center py-4 text-muted">
+            <i class="fa-solid fa-pizza-slice display-4 mb-3 d-block text-warning opacity-50"></i>
+            <p class="mb-0">No orders placed yet. Head over to our menu to place an order!</p>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Recent Reservations panel -->
+      <div class="card card-glass p-4">
+        <h4 class="font-outfit fw-bold text-warning mb-4"><i class="fa-solid fa-calendar-check me-2 text-warning"></i> Recent Table Reservations</h4>
+        <% if (reservations && reservations.length > 0) { %>
+          <div class="table-responsive">
+            <table class="table table-glass align-middle">
+              <thead>
+                <tr>
+                  <th>Reservation ID</th>
+                  <th>Date & Time</th>
+                  <th>Guests</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% reservations.forEach(resv => { %>
+                  <tr>
+                    <td class="fw-bold text-light"><%= resv.reservationId %></td>
+                    <td class="fw-semibold">
+                      <%= new Date(resv.dateTime).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) %>
+                    </td>
+                    <td><%= resv.guests %></td>
+                    <td><%= resv.service %></td>
+                    <td>
+                      <span class="badge-<%= resv.status %>">
+                        <%= resv.status.charAt(0).toUpperCase() + resv.status.slice(1) %>
+                      </span>
+                    </td>
+                    <td class="text-end">
+                      <% if (['pending', 'confirmed'].includes(resv.status)) { %>
+                        <form action="/reservations/cancel" method="POST" onsubmit="return confirm('Are you sure you want to cancel this table booking?');" style="display:inline;">
+                          <input type="hidden" name="reservationId" value="<%= resv._id %>">
+                          <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                            <i class="fa-solid fa-xmark me-1"></i> Cancel
+                          </button>
+                        </form>
+                      <% } else { %>
+                        <span class="text-muted small">-</span>
+                      <% } %>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <div class="text-center py-4 text-muted">
+            <i class="fa-solid fa-calendar-xmark display-4 mb-3 d-block text-warning opacity-50"></i>
+            <p class="mb-0">No table bookings scheduled. Get a table instantly for your coffee talks!</p>
+          </div>
+        <% } %>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

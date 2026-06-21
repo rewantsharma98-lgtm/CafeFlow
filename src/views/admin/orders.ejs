@@ -1,0 +1,74 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="mb-5 text-center text-md-start">
+    <h1 class="font-outfit fw-bold mb-1">Customer Orders Registry</h1>
+    <p class="text-muted mb-0">Browse and manage all physical and online delivery orders processed by CafeFlow.</p>
+  </div>
+
+  <div class="card card-glass p-4">
+    <% if (orders && orders.length > 0) { %>
+      <div class="table-responsive">
+        <table class="table table-glass align-middle">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Items Ordered</th>
+              <th>Discount Applied</th>
+              <th>Payable Total</th>
+              <th>Payment Status</th>
+              <th>Order Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% orders.forEach(order => { %>
+              <tr>
+                <td class="fw-bold text-light"><%= order.orderId %></td>
+                <td class="small"><%= new Date(order.createdAt).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }) %></td>
+                <td>
+                  <div class="fw-semibold text-light"><%= order.customer ? order.customer.name : 'Guest User' %></div>
+                  <div class="text-muted small"><%= order.customer ? order.customer.email : '-' %></div>
+                </td>
+                <td class="small text-muted" style="max-width: 250px; overflow: hidden; text-overflow: ellipsis;" title="<%= order.items.map(i => `${i.quantity}x ${i.name}`).join(', ') %>">
+                  <%= order.items.map(i => `${i.quantity}x ${i.name}`).join(', ') %>
+                </td>
+                <td>
+                  <% if (order.couponApplied) { %>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill font-outfit px-2"><%= order.couponApplied %></span>
+                  <% } else { %>
+                    <span class="text-muted">-</span>
+                  <% } %>
+                </td>
+                <td class="fw-bold text-warning">₹<%= order.total %></td>
+                <td>
+                  <span class="badge <%= order.paymentStatus === 'paid' ? 'bg-success' : 'bg-warning text-dark' %> rounded-pill px-2.5 py-1 small">
+                    <%= order.paymentStatus.toUpperCase() %>
+                  </span>
+                </td>
+                <td>
+                  <span class="badge-<%= order.orderStatus %>">
+                    <%= order.orderStatus.replace(/_/g, ' ') %>
+                  </span>
+                </td>
+                <td class="text-end">
+                  <a href="/orders/orders/<%= order._id %>" class="btn btn-sm btn-outline-warning rounded-pill px-3">Details</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <div class="text-center py-5 text-muted">
+        <i class="fa-solid fa-receipt display-4 mb-3 d-block text-warning opacity-50"></i>
+        <h5 class="text-muted mb-0">No orders recorded in database yet.</h5>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

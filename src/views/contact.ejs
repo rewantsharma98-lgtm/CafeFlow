@@ -1,0 +1,90 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row align-items-stretch">
+    <!-- Contact Info Cards -->
+    <div class="col-lg-5 mb-4 mb-lg-0">
+      <div class="card card-glass h-100 p-5 bg-glass d-flex flex-column justify-content-between border-0">
+        <div>
+          <h2 class="font-outfit fw-bold mb-3">Connect With Us</h2>
+          <p class="text-muted mb-4">Have questions about booking table reservations, our Western Ghats coffee selection, or corporate event catering in Salt Lake? Drop us a line.</p>
+          
+          <div class="mb-4">
+            <div class="d-flex align-items-center mb-3">
+              <div class="text-warning fs-4 me-3"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <h6 class="mb-0 fw-semibold">CafeFlow Kolkata Flagship</h6>
+                <p class="text-muted small mb-0">Sector V, Salt Lake, Kolkata, WB - 700091</p>
+              </div>
+            </div>
+            
+            <div class="d-flex align-items-center mb-3">
+              <div class="text-warning fs-4 me-3"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <h6 class="mb-0 fw-semibold">Call Our Support Desk</h6>
+                <p class="text-muted small mb-0">+91 98765 43210</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center">
+              <div class="text-warning fs-4 me-3"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <h6 class="mb-0 fw-semibold">Email support</h6>
+                <p class="text-muted small mb-0">support@cafeflow.in</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-top border-dark-subtle pt-4">
+          <h6 class="font-outfit fw-bold text-warning mb-2">Cafe Working Hours</h6>
+          <p class="text-muted small mb-0">Everyday: 8:00 AM – 11:30 PM IST</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Contact Form -->
+    <div class="col-lg-7">
+      <div class="card card-glass p-5 border-0">
+        <h3 class="font-outfit fw-bold mb-4">Send a Message</h3>
+        <form action="/contact" method="POST">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="name" class="form-label text-muted small">Your Name</label>
+              <input type="text" class="form-control" id="name" name="name" required placeholder="e.g. Sourav Ganguly">
+            </div>
+            <div class="col-md-6">
+              <label for="email" class="form-label text-muted small">Your Email</label>
+              <input type="email" class="form-control" id="email" name="email" required placeholder="e.g. sourav@domain.com">
+            </div>
+            <div class="col-12">
+              <label for="category" class="form-label text-muted small">Category</label>
+              <select name="category" id="category" class="form-select bg-transparent border-secondary text-light font-inter">
+                <option value="General">General Inquiry</option>
+                <option value="Booking">Table Reservation Inquiry</option>
+                <option value="Catering">Event Catering & Bulk Orders</option>
+                <option value="Feedback">Customer Experience Feedback</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="subject" class="form-label text-muted small">Subject</label>
+              <input type="text" class="form-control" id="subject" name="subject" required placeholder="How can we help you?">
+            </div>
+            <div class="col-12">
+              <label for="message" class="form-label text-muted small">Message Body</label>
+              <textarea class="form-control" id="message" name="message" rows="5" required placeholder="Type your message details here..."></textarea>
+            </div>
+            <div class="col-12 mt-4 text-end">
+              <button type="submit" class="btn btn-warning px-4 py-2 fw-semibold rounded-pill">
+                Send Message <i class="fa-solid fa-paper-plane ms-2"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

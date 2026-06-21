@@ -1,0 +1,136 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      
+      <!-- Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+          <a href="/dashboard" class="text-warning text-decoration-none small"><i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard</a>
+          <h1 class="font-outfit fw-bold mt-2">Order Tracking: <%= order.orderId %></h1>
+          <p class="text-muted small mb-0">Placed on: <%= new Date(order.createdAt).toLocaleString('en-IN') %></p>
+        </div>
+        <div class="text-end">
+          <span class="badge-<%= order.orderStatus %> fs-6 px-3 py-2">
+            <%= order.orderStatus.replace(/_/g, ' ').toUpperCase() %>
+          </span>
+          <div class="text-muted small mt-2">Payment Status: <span class="fw-semibold text-warning"><%= order.paymentStatus.toUpperCase() %></span></div>
+        </div>
+      </div>
+
+      <!-- Tracking Timeline -->
+      <div class="card card-glass p-4 mb-4">
+        <h4 class="font-outfit fw-bold text-warning mb-4"><i class="fa-solid fa-route me-2"></i> Shipment Status Timeline</h4>
+        <div class="timeline">
+          <% const statuses = ['placed', 'confirmed', 'preparing', 'out_for_delivery', 'delivered']; %>
+          <% const currentIdx = statuses.indexOf(order.orderStatus); %>
+          
+          <div class="row g-2 justify-content-between position-relative">
+            <% statuses.forEach((st, idx) => { %>
+              <div class="col text-center">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle text-white mb-2 fs-5" style="width: 45px; height: 45px; background: <%= idx <= currentIdx ? '#ffc107' : '#2b2a27' %>; border: 2px solid <%= idx <= currentIdx ? '#ffc107' : '#494846' %>;">
+                  <% if (st === 'placed') { %><i class="fa-solid fa-file-invoice"></i><% } %>
+                  <% if (st === 'confirmed') { %><i class="fa-solid fa-check"></i><% } %>
+                  <% if (st === 'preparing') { %><i class="fa-solid fa-mug-hot"></i><% } %>
+                  <% if (st === 'out_for_delivery') { %><i class="fa-solid fa-truck-ramp-box"></i><% } %>
+                  <% if (st === 'delivered') { %><i class="fa-solid fa-house-chimney-user"></i><% } %>
+                </div>
+                <div class="font-outfit fw-semibold text-light small"><%= st.replace(/_/g, ' ').toUpperCase() %></div>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Details Grid -->
+      <div class="row g-4">
+        <!-- Left: Items list -->
+        <div class="col-md-7">
+          <div class="card card-glass p-4 h-100">
+            <h4 class="font-outfit fw-bold text-warning mb-3">Order Items</h4>
+            <div class="d-flex flex-column gap-3">
+              <% order.items.forEach(item => { %>
+                <div class="d-flex justify-content-between align-items-center pb-3 border-bottom border-dark-subtle">
+                  <div class="d-flex align-items-center gap-3">
+                    <img src="<%= item.image || '/static/img/menu/default-item.jpg' %>" class="rounded-2" alt="<%= item.name %>" style="width: 60px; height: 60px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=100'">
+                    <div>
+                      <h6 class="mb-0 fw-bold text-light"><%= item.name %></h6>
+                      <span class="text-muted small">₹<%= item.price %> x <%= item.quantity %></span>
+                    </div>
+                  </div>
+                  <span class="fw-bold text-warning font-outfit">₹<%= item.price * item.quantity %></span>
+                </div>
+              <% }) %>
+            </div>
+
+            <!-- Notes -->
+            <% if (order.notes) { %>
+              <div class="mt-4 p-3 bg-dark-subtle border border-dark-subtle rounded-3">
+                <h6 class="font-outfit text-warning fw-bold mb-1"><i class="fa-solid fa-clipboard me-2"></i> Instructions</h6>
+                <p class="text-muted small mb-0"><%= order.notes %></p>
+              </div>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Right: Address & Payments -->
+        <div class="col-md-5">
+          <div class="card card-glass p-4 mb-4">
+            <h4 class="font-outfit fw-bold text-warning mb-3">Delivery Address</h4>
+            <p class="text-light mb-1 fw-semibold"><%= order.deliveryAddress.line1 %></p>
+            <% if (order.deliveryAddress.line2) { %>
+              <p class="text-muted small mb-1"><%= order.deliveryAddress.line2 %></p>
+            <% } %>
+            <p class="text-muted small mb-0"><%= order.deliveryAddress.city %>, <%= order.deliveryAddress.state %> - <%= order.deliveryAddress.pincode %></p>
+          </div>
+
+          <div class="card card-glass p-4">
+            <h4 class="font-outfit fw-bold text-warning mb-3">Payment Summary</h4>
+            <div class="d-flex justify-content-between mb-2 small text-muted">
+              <span>Subtotal</span>
+              <span>₹<%= order.subtotal %></span>
+            </div>
+            <div class="d-flex justify-content-between mb-2 small text-muted">
+              <span>GST (5%)</span>
+              <span>₹<%= order.gst %></span>
+            </div>
+            <div class="d-flex justify-content-between mb-2 small text-muted">
+              <span>Delivery Charge</span>
+              <span>₹<%= order.deliveryCharge %></span>
+            </div>
+            <% if (order.discount > 0) { %>
+              <div class="d-flex justify-content-between mb-2 small text-success">
+                <span>Discount (<%= order.couponCode %>)</span>
+                <span>-₹<%= order.discount %></span>
+              </div>
+            <% } %>
+            <hr class="border-secondary my-2">
+            <div class="d-flex justify-content-between mb-3">
+              <span class="font-outfit fw-bold text-light mb-0">Total Paid</span>
+              <span class="font-outfit fw-bold text-warning mb-0 fs-5">₹<%= order.total %></span>
+            </div>
+            
+            <div class="small text-muted mb-4">
+              Method: <strong><%= order.paymentMethod %></strong>
+              <% if (order.upiTransactionId) { %>
+                <br>UPI Ref: <strong><%= order.upiTransactionId %></strong>
+              <% } %>
+            </div>
+
+            <!-- Cancel order button -->
+            <% if (!['delivered', 'cancelled'].includes(order.orderStatus)) { %>
+              <form action="/orders/orders/<%= order._id %>/cancel" method="POST" onsubmit="return confirm('Cancel this order?');">
+                <button type="submit" class="btn btn-outline-danger w-100 py-2.5 rounded-pill fw-bold">Cancel Order <i class="fa-solid fa-ban ms-1"></i></button>
+              </form>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

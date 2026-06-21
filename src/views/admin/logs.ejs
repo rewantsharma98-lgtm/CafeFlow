@@ -1,0 +1,91 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row align-items-center mb-5">
+    <div class="col">
+      <h1 class="font-outfit fw-bold mb-1">System Logs Console</h1>
+      <p class="text-muted mb-0">Monitor backend server runtime exceptions and router access statistics.</p>
+    </div>
+  </div>
+
+  <div class="card card-glass p-4 border-0">
+    <!-- Log Category Tabs -->
+    <ul class="nav nav-pills mb-4 gap-2" id="logTab" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active rounded-pill fw-semibold" id="app-logs-tab" data-bs-toggle="tab" data-bs-target="#app-logs" type="button" role="tab" aria-controls="app-logs" aria-selected="true">
+          <i class="fa-solid fa-server me-1"></i> Application Log
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link rounded-pill fw-semibold btn-outline-danger" id="err-logs-tab" data-bs-toggle="tab" data-bs-target="#err-logs" type="button" role="tab" aria-controls="err-logs" aria-selected="false">
+          <i class="fa-solid fa-bug me-1"></i> Errors Log
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link rounded-pill fw-semibold" id="acc-logs-tab" data-bs-toggle="tab" data-bs-target="#acc-logs" type="button" role="tab" aria-controls="acc-logs" aria-selected="false">
+          <i class="fa-solid fa-globe me-1"></i> Access Request Log
+        </button>
+      </li>
+    </ul>
+
+    <!-- Log Terminals -->
+    <div class="tab-content" id="logTabContent">
+      <!-- App Logs Tab -->
+      <div class="tab-pane fade show active" id="app-logs" role="tabpanel" aria-labelledby="app-logs-tab">
+        <div class="log-terminal">
+          <% if (appLogs && appLogs.length > 0) { %>
+            <% appLogs.forEach(log => { %>
+              <div class="log-line">
+                <span class="log-time">[<%= log.timestamp %>]</span>
+                <span class="log-level-<%= log.level %>">[<%= log.level.toUpperCase() %>]</span>:
+                <span class="log-message"><%= log.message %></span>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <div class="text-muted small">Application log is currently empty.</div>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Err Logs Tab -->
+      <div class="tab-pane fade" id="err-logs" role="tabpanel" aria-labelledby="err-logs-tab">
+        <div class="log-terminal">
+          <% if (errLogs && errLogs.length > 0) { %>
+            <% errLogs.forEach(log => { %>
+              <div class="log-line">
+                <span class="log-time">[<%= log.timestamp %>]</span>
+                <span class="log-level-error">[ERROR]</span>:
+                <span class="log-message text-danger"><%= log.message %></span>
+                <% if (log.stack) { %>
+                  <pre class="text-muted small mt-2 ps-3 border-start border-danger" style="white-space: pre-wrap; font-family: monospace;"><%= log.stack %></pre>
+                <% } %>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <div class="text-muted small">No errors recorded in error.log. System healthy.</div>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Access Logs Tab -->
+      <div class="tab-pane fade" id="acc-logs" role="tabpanel" aria-labelledby="acc-logs-tab">
+        <div class="log-terminal">
+          <% if (accLogs && accLogs.length > 0) { %>
+            <% accLogs.forEach(log => { %>
+              <div class="log-line">
+                <span class="log-time">[<%= log.timestamp %>]</span>
+                <span class="log-level-info">[ACCESS]</span>:
+                <span class="log-message text-info"><%= log.message %></span>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <div class="text-muted small">No request access logs available.</div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

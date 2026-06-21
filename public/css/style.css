@@ -1,0 +1,383 @@
+/* CafeFlow CSS variables - Warm Indian Coffee Theme */
+:root {
+  --cf-bg: #0f0d0b;
+  --cf-surface: #1a1512;
+  --cf-surface-glass: rgba(26, 21, 18, 0.85);
+  --cf-border: rgba(212, 163, 115, 0.2);
+  --cf-accent: #c68b59;
+  --cf-accent-hover: #b07443;
+  --cf-text: #f7f4eb;
+  --cf-text-muted: #a69e97;
+  --cf-success: #198754;
+  --cf-warning: #ffc107;
+  --cf-danger: #dc3545;
+}
+
+body {
+  background-color: var(--cf-bg);
+  color: var(--cf-text);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(circle at 50% 0%, rgba(198, 139, 89, 0.08) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Headings styles */
+h1, h2, h3, h4, h5, h6, .font-outfit {
+  font-family: 'Outfit', sans-serif;
+  color: var(--cf-text);
+}
+
+/* Glassmorphism components */
+.bg-glass {
+  background: var(--cf-surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.card-glass {
+  background: var(--cf-surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--cf-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-glass:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px 0 rgba(0, 0, 0, 0.55);
+  border-color: rgba(212, 163, 115, 0.4);
+}
+
+/* Form Styling */
+.form-control, .form-select {
+  background-color: rgba(15, 13, 11, 0.8);
+  border: 1px solid var(--cf-border);
+  color: var(--cf-text);
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: rgba(15, 13, 11, 0.95);
+  border-color: var(--cf-accent);
+  box-shadow: 0 0 0 0.25rem rgba(198, 139, 89, 0.25);
+  color: var(--cf-text);
+}
+
+.form-control::placeholder {
+  color: var(--cf-text-muted);
+}
+
+/* Buttons */
+.btn-warning {
+  background-color: var(--cf-accent);
+  border-color: var(--cf-accent);
+  color: #0f0d0b !important;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-warning:hover, .btn-warning:focus {
+  background-color: var(--cf-accent-hover);
+  border-color: var(--cf-accent-hover);
+  transform: scale(1.02);
+}
+
+.btn-outline-warning {
+  color: var(--cf-accent);
+  border-color: var(--cf-accent);
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-warning:hover {
+  background-color: var(--cf-accent);
+  color: #0f0d0b;
+  border-color: var(--cf-accent);
+}
+
+.hover-warning:hover {
+  color: var(--cf-accent) !important;
+}
+
+/* Header branding custom font properties */
+.tracking-tight {
+  letter-spacing: -0.03em;
+}
+
+/* Table Design */
+.table-glass {
+  color: var(--cf-text);
+}
+
+.table-glass th {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  border-bottom: 2px solid var(--cf-border);
+  color: var(--cf-accent);
+}
+
+.table-glass td {
+  border-bottom: 1px solid rgba(212, 163, 115, 0.08);
+  vertical-align: middle;
+}
+
+/* Badge styles */
+.badge-pending {
+  background-color: rgba(255, 193, 7, 0.15);
+  color: #ffc107;
+  border: 1px solid rgba(255, 193, 7, 0.3);
+  padding: 0.4em 0.8em;
+  border-radius: 50px;
+}
+
+.badge-confirmed {
+  background-color: rgba(13, 110, 253, 0.15);
+  color: #0d6efd;
+  border: 1px solid rgba(13, 110, 253, 0.3);
+  padding: 0.4em 0.8em;
+  border-radius: 50px;
+}
+
+.badge-completed, .badge-delivered {
+  background-color: rgba(25, 135, 84, 0.15);
+  color: #198754;
+  border: 1px solid rgba(25, 135, 84, 0.3);
+  padding: 0.4em 0.8em;
+  border-radius: 50px;
+}
+
+.badge-cancelled {
+  background-color: rgba(220, 53, 69, 0.15);
+  color: #dc3545;
+  border: 1px solid rgba(220, 53, 69, 0.3);
+  padding: 0.4em 0.8em;
+  border-radius: 50px;
+}
+
+.badge-preparing {
+  background-color: rgba(255, 111, 0, 0.15);
+  color: #ff6f00;
+  border: 1px solid rgba(255, 111, 0, 0.3);
+  padding: 0.4em 0.8em;
+  border-radius: 50px;
+}
+
+.badge-out_for_delivery {
+  background-color: rgba(0, 184, 212, 0.15);
+  color: #00b8d4;
+  border: 1px solid rgba(0, 184, 212, 0.3);
+  padding: 0.4em 0.8em;
+  border-radius: 50px;
+}
+
+/* Terminal Log View */
+.log-terminal {
+  background-color: #080605;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  max-height: 400px;
+  overflow-y: scroll;
+  padding: 1.2rem;
+}
+
+.log-line {
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+  padding-bottom: 0.2rem;
+}
+
+.log-time {
+  color: var(--cf-text-muted);
+  margin-right: 0.5rem;
+}
+
+.log-level-error { color: var(--cf-danger); font-weight: bold; }
+.log-level-warn { color: var(--cf-warning); font-weight: bold; }
+.log-level-info { color: var(--cf-success); font-weight: bold; }
+.log-message { color: #eaeaea; }
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  padding: 120px 0;
+  background: radial-gradient(circle at 80% 20%, rgba(198, 139, 89, 0.15) 0%, transparent 60%);
+}
+
+.avatar-large {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--cf-accent);
+}
+
+.avatar-small {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--cf-accent);
+}
+
+/* Pagination */
+.pagination .page-link {
+  background-color: var(--cf-surface);
+  border-color: var(--cf-border);
+  color: var(--cf-text);
+}
+
+.pagination .page-link:hover {
+  background-color: var(--cf-accent);
+  color: #0f0d0b;
+}
+
+.pagination .active .page-link {
+  background-color: var(--cf-accent);
+  border-color: var(--cf-accent);
+  color: #0f0d0b;
+}
+
+/* Custom Card Categories */
+.category-pill {
+  border-radius: 50px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
+  border: 1px solid var(--cf-border);
+  background: rgba(25, 20, 18, 0.5);
+  color: var(--cf-text);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.category-pill:hover, .category-pill.active {
+  background-color: var(--cf-accent);
+  color: #0f0d0b;
+  border-color: var(--cf-accent);
+}
+
+/* Menu Item Card Styling */
+.menu-img-container {
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+
+.menu-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card-glass:hover .menu-img {
+  transform: scale(1.08);
+}
+
+/* Star Rating widget style */
+.stars-display i {
+  color: #ffc107;
+  font-size: 0.85rem;
+}
+
+/* Timeline tracking */
+.order-timeline {
+  list-style: none;
+  padding-left: 0;
+  position: relative;
+}
+
+.order-timeline:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 15px;
+  width: 2px;
+  background: var(--cf-border);
+}
+
+.timeline-step {
+  position: relative;
+  padding-left: 40px;
+  margin-bottom: 25px;
+}
+
+.timeline-step:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cf-bg);
+  border: 2px solid var(--cf-accent);
+}
+
+.timeline-step.active .timeline-marker {
+  background: var(--cf-accent);
+  box-shadow: 0 0 0 4px rgba(198, 139, 89, 0.25);
+}
+
+/* Custom Gallery & Instagrid */
+.insta-grid img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.insta-grid img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* Veg / Non-Veg Badges */
+.badge-veg {
+  border: 1px solid var(--cf-success);
+  color: var(--cf-success);
+  padding: 0.1rem 0.3rem;
+  font-size: 0.65rem;
+  font-weight: bold;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge-veg:before {
+  content: '●';
+  margin-right: 3px;
+}
+
+.badge-nonveg {
+  border: 1px solid var(--cf-danger);
+  color: var(--cf-danger);
+  padding: 0.1rem 0.3rem;
+  font-size: 0.65rem;
+  font-weight: bold;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge-nonveg:before {
+  content: '▲';
+  margin-right: 3px;
+}

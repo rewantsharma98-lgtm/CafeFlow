@@ -1,0 +1,76 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="mb-5 text-center text-md-start">
+    <h1 class="font-outfit fw-bold mb-1">Manage Table Reservations</h1>
+    <p class="text-muted mb-0">Confirm customer seating arrangements and assign table numbers.</p>
+  </div>
+
+  <div class="card card-glass p-4">
+    <% if (reservations && reservations.length > 0) { %>
+      <div class="table-responsive">
+        <table class="table table-glass align-middle">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Customer</th>
+              <th>Date & Time</th>
+              <th>Guests</th>
+              <th>Occasion</th>
+              <th>Table Number</th>
+              <th>Status</th>
+              <th class="text-end">Seating assignment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% reservations.forEach(resv => { %>
+              <tr>
+                <td><span class="fw-bold text-light"><%= resv.reservationId %></span></td>
+                <td>
+                  <div class="fw-semibold text-light"><%= resv.customer ? resv.customer.name : 'Guest User' %></div>
+                  <div class="text-muted small"><%= resv.customer ? resv.customer.email : '-' %></div>
+                </td>
+                <td>
+                  <div class="fw-semibold text-light"><%= new Date(resv.date).toLocaleDateString('en-IN', { dateStyle: 'medium' }) %></div>
+                  <div class="text-muted small"><%= resv.time %></div>
+                </td>
+                <td class="fw-bold text-warning"><%= resv.guests %></td>
+                <td><span class="badge bg-secondary"><%= resv.occasion || 'None' %></span></td>
+                <td class="fw-bold text-info"><%= resv.tableNumber ? `Table #${resv.tableNumber}` : 'Unassigned' %></td>
+                <td>
+                  <span class="badge-<%= resv.status %>">
+                    <%= resv.status.charAt(0).toUpperCase() + resv.status.slice(1) %>
+                  </span>
+                </td>
+                <td class="text-end">
+                  <form action="/admin/reservations/update" method="POST" class="d-inline-flex gap-2 justify-content-end align-items-center">
+                    <input type="hidden" name="reservationId" value="<%= resv._id %>">
+                    
+                    <input type="number" name="tableNumber" class="form-control form-control-sm bg-transparent border-secondary text-center text-light" style="width: 70px;" placeholder="No." value="<%= resv.tableNumber || '' %>">
+                    
+                    <select name="status" class="form-select form-select-sm bg-dark border-secondary text-light" style="width: 120px;" onchange="this.form.submit()">
+                      <option value="pending" <%= resv.status === 'pending' ? 'selected' : '' %>>Pending</option>
+                      <option value="confirmed" <%= resv.status === 'confirmed' ? 'selected' : '' %>>Confirmed</option>
+                      <option value="completed" <%= resv.status === 'completed' ? 'selected' : '' %>>Completed</option>
+                      <option value="cancelled" <%= resv.status === 'cancelled' ? 'selected' : '' %>>Cancelled</option>
+                    </select>
+                    
+                    <button type="submit" class="btn btn-sm btn-outline-warning rounded-pill px-2.5">Save</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <div class="text-center py-5 text-muted">
+        <i class="fa-solid fa-chair display-4 mb-3 d-block text-warning opacity-50"></i>
+        <h5 class="text-muted mb-0">No table bookings recorded yet.</h5>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

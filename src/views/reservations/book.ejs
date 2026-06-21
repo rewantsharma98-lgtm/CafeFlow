@@ -1,0 +1,85 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card card-glass p-5 border-0">
+        <div class="text-center mb-5">
+          <i class="fa-solid fa-chair text-warning display-4 mb-2 animate-bounce"></i>
+          <h1 class="font-outfit fw-bold">Reserve a Table</h1>
+          <p class="text-muted">Book your table at our flagship CafeFlow outlet in Salt Lake, Sector V, Kolkata.</p>
+        </div>
+
+        <form action="/reservations/book" method="POST">
+          <div class="row g-4">
+            <!-- Date selection -->
+            <div class="col-md-6">
+              <label for="date" class="form-label text-muted small">Date *</label>
+              <input type="date" name="date" id="date" class="form-control bg-transparent border-secondary text-light font-inter" required min="<%= new Date().toISOString().split('T')[0] %>">
+            </div>
+
+            <!-- Time slot selection -->
+            <div class="col-md-6">
+              <label for="time" class="form-label text-muted small">Available Time Slots *</label>
+              <select name="time" id="time" class="form-select bg-transparent border-secondary text-light font-inter" required>
+                <option value="">-- Choose Time Slot --</option>
+                <option value="08:30 AM">08:30 AM (Breakfast)</option>
+                <option value="10:00 AM">10:00 AM (Breakfast / Brunch)</option>
+                <option value="11:30 AM">11:30 AM (Brunch / Lunch)</option>
+                <option value="01:00 PM">01:00 PM (Lunch)</option>
+                <option value="02:30 PM">02:30 PM (Mid-day Coffee)</option>
+                <option value="04:00 PM">04:00 PM (High Tea)</option>
+                <option value="05:30 PM">05:30 PM (High Tea / Snacks)</option>
+                <option value="07:00 PM">07:00 PM (Dinner Slot 1)</option>
+                <option value="08:30 PM">08:30 PM (Dinner Slot 2)</option>
+                <option value="10:00 PM">10:00 PM (Late Night Coffee)</option>
+              </select>
+            </div>
+
+            <!-- Number of guests selection -->
+            <div class="col-md-6">
+              <label for="guests" class="form-label text-muted small">Number of Guests *</label>
+              <select name="guests" id="guests" class="form-select bg-transparent border-secondary text-light font-inter" required>
+                <option value="1">1 Person</option>
+                <option value="2" selected>2 People</option>
+                <option value="3">3 People</option>
+                <option value="4">4 People</option>
+                <option value="5">5 People</option>
+                <option value="6">6 People</option>
+                <option value="8">8 People (Family / Corporate)</option>
+                <option value="10">10+ People (Requires confirmation)</option>
+              </select>
+            </div>
+
+            <!-- Occasion selection -->
+            <div class="col-md-6">
+              <label for="occasion" class="form-label text-muted small">Occasion (Optional)</label>
+              <select name="occasion" id="occasion" class="form-select bg-transparent border-secondary text-light font-inter">
+                <option value="">None</option>
+                <option value="Birthday">Birthday Celebration</option>
+                <option value="Anniversary">Anniversary</option>
+                <option value="Business">Business Meeting</option>
+                <option value="Date">Coffee Date</option>
+                <option value="Festive">Durga Puja / Festive Get-together</option>
+              </select>
+            </div>
+
+            <!-- Special Requests -->
+            <div class="col-12">
+              <label for="specialRequests" class="form-label text-muted small">Special Requests / Notes</label>
+              <textarea name="specialRequests" id="specialRequests" class="form-control bg-transparent border-secondary text-light font-inter" rows="3" placeholder="e.g. Window seat if possible, wheelchair access, silent corner, or birthday decor."></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="col-12 mt-4 text-center">
+              <button type="submit" class="btn btn-warning px-5 py-2.5 rounded-pill fw-bold">Confirm Reservation Request <i class="fa-solid fa-chair ms-2"></i></button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,295 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<!-- 1. Hero Section -->
+<section class="hero-section py-5 mb-5 text-center text-lg-start">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-3 fw-bold">
+          <i class="fa-solid fa-mug-hot me-1"></i> KOLKATA'S FINEST ARTISANAL ROASTERS
+        </span>
+        <h1 class="display-3 font-outfit fw-extrabold tracking-tight mb-3">
+          Sip the Flow of Pure Coffee Craft
+        </h1>
+        <p class="lead text-muted mb-4">
+          Indulge in locally sourced Arabica beans from the Western Ghats, roasted to perfection, and served in Sector V and South Kolkata. Book a table or order online for delivery.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+          <a href="/menu" class="btn btn-warning btn-lg px-4 py-3 rounded-pill fw-bold shadow-sm">
+            Order Online <i class="fa-solid fa-basket-shopping ms-2"></i>
+          </a>
+          <a href="/reservations/book" class="btn btn-outline-warning btn-lg px-4 py-3 rounded-pill fw-bold">
+            Reserve Table <i class="fa-solid fa-chair ms-2"></i>
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card card-glass p-3 bg-glass border-0 shadow-lg text-center">
+          <img src="/static/img/hero-coffee.jpg" class="img-fluid rounded-4 shadow" alt="Artisanal Cafe" onerror="this.src='https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=600'">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container my-5">
+
+  <!-- 2. Featured Coffee Products -->
+  <% if (typeof featuredItems !== 'undefined' && featuredItems.length > 0) { %>
+    <div class="mb-5">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <span class="text-warning fw-semibold">Signature Brews</span>
+          <h2 class="font-outfit fw-bold">Featured Coffees</h2>
+        </div>
+        <a href="/menu?category=Coffee" class="btn btn-outline-warning btn-sm rounded-pill">View All Coffees</a>
+      </div>
+      <div class="row g-4">
+        <% featuredItems.forEach(item => { %>
+          <div class="col-md-3">
+            <div class="card card-glass h-100 overflow-hidden">
+              <div class="menu-img-container">
+                <img src="<%= item.image %>" class="menu-img" alt="<%= item.name %>" onerror="this.src='https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400'">
+                <span class="position-absolute top-2 right-2 badge <%= item.isVeg ? 'badge-veg' : 'badge-nonveg' %> bg-dark-subtle m-2"></span>
+              </div>
+              <div class="card-body p-3 d-flex flex-column">
+                <h5 class="font-outfit fw-bold mb-1"><%= item.name %></h5>
+                <p class="text-muted small mb-2 flex-grow-1 text-truncate"><%= item.description %></p>
+                <div class="d-flex align-items-center justify-content-between mt-auto">
+                  <span class="fw-bold text-warning font-outfit">₹<%= item.price %></span>
+                  <div class="stars-display small">
+                    <i class="fa-solid fa-star"></i> <span class="text-light text-opacity-75 small"><%= item.rating %></span>
+                  </div>
+                </div>
+                <form action="/orders/cart/add" method="POST" class="mt-3">
+                  <input type="hidden" name="itemId" value="<%= item._id %>">
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="btn btn-warning btn-sm w-100 rounded-pill"><i class="fa-solid fa-cart-plus me-1"></i> Add to Cart</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  <% } %>
+
+  <!-- 3. Best Sellers -->
+  <% if (typeof bestSellers !== 'undefined' && bestSellers.length > 0) { %>
+    <div class="mb-5">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <span class="text-warning fw-semibold">Popular Picks</span>
+          <h2 class="font-outfit fw-bold">Cafe Best Sellers</h2>
+        </div>
+        <a href="/menu" class="btn btn-outline-warning btn-sm rounded-pill">Explore Menu</a>
+      </div>
+      <div class="row g-4">
+        <% bestSellers.forEach(item => { %>
+          <div class="col-md-3">
+            <div class="card card-glass h-100 overflow-hidden">
+              <div class="menu-img-container">
+                <img src="<%= item.image %>" class="menu-img" alt="<%= item.name %>" onerror="this.src='https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&q=80&w=400'">
+                <span class="position-absolute top-2 right-2 badge <%= item.isVeg ? 'badge-veg' : 'badge-nonveg' %> bg-dark-subtle m-2"></span>
+              </div>
+              <div class="card-body p-3 d-flex flex-column">
+                <h5 class="font-outfit fw-bold mb-1"><%= item.name %></h5>
+                <p class="text-muted small mb-2 flex-grow-1 text-truncate"><%= item.description %></p>
+                <div class="d-flex align-items-center justify-content-between mt-auto">
+                  <span class="fw-bold text-warning font-outfit">₹<%= item.price %></span>
+                  <div class="stars-display small">
+                    <i class="fa-solid fa-star"></i> <span class="text-light text-opacity-75 small"><%= item.rating %></span>
+                  </div>
+                </div>
+                <form action="/orders/cart/add" method="POST" class="mt-3">
+                  <input type="hidden" name="itemId" value="<%= item._id %>">
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="btn btn-warning btn-sm w-100 rounded-pill"><i class="fa-solid fa-cart-plus me-1"></i> Add to Cart</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  <% } %>
+
+  <!-- 4. Seasonal Offers -->
+  <div class="bg-glass rounded-4 p-5 border border-dark-subtle mb-5">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <span class="badge bg-danger rounded-pill px-3 py-1 mb-3 fw-semibold">Limited Time Offer</span>
+        <h2 class="font-outfit fw-bold mb-3">Durga Puja Festive Specials</h2>
+        <p class="text-muted mb-4">Celebrate Kolkata's grandest festival with our limited-edition Cardamom Cold Brew and Mango Sandesh Cheesecakes. Get flat 15% discount on checkout using coupon <strong>FESTIVE20</strong>.</p>
+        <div class="d-flex gap-3">
+          <a href="/menu" class="btn btn-warning rounded-pill">View Puja Specialities</a>
+        </div>
+      </div>
+      <div class="col-lg-5 mt-4 mt-lg-0 text-center">
+        <div class="display-1 font-outfit text-warning fw-extrabold">15% OFF</div>
+        <p class="text-muted small mb-0">Use code: FESTIVE20 | Minimum Order ₹350</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Testimonials (Patron Reviews) -->
+  <% if (typeof reviews !== 'undefined' && reviews.length > 0) { %>
+    <div class="mb-5">
+      <div class="text-center mb-4">
+        <span class="text-warning fw-semibold">Love From Patrons</span>
+        <h2 class="font-outfit fw-bold">What Our Patrons Say</h2>
+      </div>
+      <div class="row g-4">
+        <% reviews.forEach(review => { %>
+          <div class="col-md-3">
+            <div class="card card-glass h-100 p-3 border-0 bg-dark-subtle">
+              <div class="d-flex align-items-center mb-3">
+                <img src="<%= review.customer.profileImage || '/static/uploads/profiles/default-avatar.png' %>" class="avatar-small me-3" alt="<%= review.customer.name %>" onerror="this.src='/static/uploads/profiles/default-avatar.png'">
+                <div>
+                  <h6 class="mb-0 fw-semibold"><%= review.customer.name %></h6>
+                  <div class="stars-display small">
+                    <% for(let i = 0; i < 5; i++) { %>
+                      <i class="fa-<%= i < review.rating ? 'solid' : 'regular' %> fa-star text-warning"></i>
+                    <% } %>
+                  </div>
+                </div>
+              </div>
+              <h6 class="font-outfit fw-semibold text-warning mb-1 text-truncate">"<%- review.title || 'Amazing Experience' %>"</h6>
+              <p class="text-muted small mb-0 font-italic">"<%- review.comment %>"</p>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+      <div class="text-center mt-4">
+        <a href="/reviews" class="btn btn-outline-warning btn-sm rounded-pill px-4">Browse All Reviews</a>
+      </div>
+    </div>
+  <% } %>
+
+  <!-- 6. Gallery / Instagram Feed -->
+  <div class="mb-5">
+    <div class="text-center mb-4">
+      <span class="text-warning fw-semibold">Visuals of Flow</span>
+      <h2 class="font-outfit fw-bold">Life at CafeFlow Kolkata</h2>
+    </div>
+    <div class="row g-3 insta-grid">
+      <div class="col-6 col-md-3">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=400" alt="Cafe Environment">
+      </div>
+      <div class="col-6 col-md-3">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=400" alt="Espresso Machine">
+      </div>
+      <div class="col-6 col-md-3">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=80&w=400" alt="Pouring Latte Art">
+      </div>
+      <div class="col-6 col-md-3">
+        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=80&w=400" alt="Dessert Display">
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Recent Blogs -->
+  <% if (typeof recentBlogs !== 'undefined' && recentBlogs.length > 0) { %>
+    <div class="mb-5">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <span class="text-warning fw-semibold">Coffee Culture</span>
+          <h2 class="font-outfit fw-bold">Latest from Our Blog</h2>
+        </div>
+        <a href="/blog" class="btn btn-outline-warning btn-sm rounded-pill">All Articles</a>
+      </div>
+      <div class="row g-4">
+        <% recentBlogs.forEach(post => { %>
+          <div class="col-md-4">
+            <div class="card card-glass h-100 overflow-hidden">
+              <img src="<%= post.coverImage %>" class="card-img-top" alt="<%= post.title %>" style="height: 180px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1489533119213-66a5cd877091?auto=format&fit=crop&q=80&w=400'">
+              <div class="card-body p-3">
+                <span class="badge bg-secondary mb-2 small"><%= post.category %></span>
+                <h5 class="font-outfit fw-bold mb-2"><%= post.title %></h5>
+                <p class="text-muted small mb-3"><%= post.excerpt %></p>
+                <a href="/blog/<%= post.slug %>" class="btn btn-link text-warning p-0 small text-decoration-none">Read More <i class="fa-solid fa-arrow-right ms-1"></i></a>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  <% } %>
+
+  <!-- 8. FAQ Section -->
+  <div class="mb-5 bg-glass rounded-4 p-5 border border-dark-subtle">
+    <h2 class="font-outfit fw-bold text-center mb-4">Frequently Asked Questions</h2>
+    <div class="accordion accordion-dark" id="faqAccordion">
+      <div class="accordion-item bg-transparent border-dark-subtle">
+        <h2 class="accordion-header">
+          <button class="accordion-button bg-transparent text-light collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+            Do you deliver all across Kolkata?
+          </button>
+        </h2>
+        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-muted">
+            Currently, our online orders deliver to Salt Lake City (Sector I to V), New Town, Rajarhat, and South Kolkata (Gariahat, Ballygunge, Jadavpur).
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item bg-transparent border-dark-subtle">
+        <h2 class="accordion-header">
+          <button class="accordion-button bg-transparent text-light collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+            Are there vegan options on your menu?
+          </button>
+        </h2>
+        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-muted">
+            Yes! We offer almond milk and oat milk substitutes for all our coffees, and several of our Indian snacks and desserts are entirely plant-based.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item bg-transparent border-dark-subtle">
+        <h2 class="accordion-header">
+          <button class="accordion-button bg-transparent text-light collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+            Can I reserve a table for large groups?
+          </button>
+        </h2>
+        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body text-muted">
+            Absolutely! You can reserve tables for up to 20 guests directly via our Table Reservation panel. For private events, please fill out the Support/Contact form.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Google Maps Section & Contact Info -->
+  <div class="row g-4 mb-5">
+    <div class="col-md-5">
+      <div class="card card-glass h-100 p-4">
+        <h3 class="font-outfit fw-bold text-warning mb-3">Our Main Cafe</h3>
+        <p class="text-muted"><i class="fa-solid fa-location-dot text-warning me-2"></i> Sector V, Salt Lake, Kolkata, WB - 700091</p>
+        <p class="text-muted"><i class="fa-solid fa-phone text-warning me-2"></i> +91 98765 43210</p>
+        <p class="text-muted"><i class="fa-solid fa-clock text-warning me-2"></i> Everyday: 8:00 AM - 11:30 PM</p>
+        <hr class="border-secondary my-3">
+        <h5 class="font-outfit fw-bold text-light mb-2">Second Branch</h5>
+        <p class="text-muted mb-0"><i class="fa-solid fa-location-dot text-warning me-2"></i> Ballygunge Circular Rd, South Kolkata, WB - 700019</p>
+      </div>
+    </div>
+    <div class="col-md-7">
+      <div class="card card-glass h-100 overflow-hidden" style="min-height: 300px;">
+        <!-- Embedded OpenStreetMap / Mock Map for elegant appearance -->
+        <iframe 
+          width="100%" 
+          height="100%" 
+          frameborder="0" 
+          scrolling="no" 
+          marginheight="0" 
+          marginwidth="0" 
+          src="https://www.openstreetmap.org/export/embed.html?bbox=88.4200%2C22.5650%2C88.4400%2C22.5850&amp;layer=mapnik&amp;marker=22.5726%2C88.4325"
+          style="border: 0; min-height: 300px; filter: grayscale(1) invert(0.9) contrast(1.2);">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<%- include('partials/footer') %>

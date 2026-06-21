@@ -1,0 +1,209 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row align-items-center mb-5 text-center text-md-start">
+    <div class="col-md-8">
+      <span class="badge bg-warning text-dark rounded-pill px-3 py-1.5 fw-bold mb-2">STAFF CONSOLE</span>
+      <h1 class="font-outfit fw-bold mb-1">Staff Workstation</h1>
+      <p class="text-muted mb-0">Manage incoming orders, table bookings, and monitor customer reviews.</p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+      <div class="fw-semibold text-warning"><i class="fa-solid fa-circle-user me-2"></i> <%= userSession.userName %></div>
+    </div>
+  </div>
+
+  <!-- Statistics Row -->
+  <div class="row g-3 mb-5">
+    <div class="col-md-3">
+      <div class="card card-glass p-3 text-center">
+        <h6 class="text-muted small mb-1">Pending Orders</h6>
+        <h3 class="font-outfit fw-bold text-warning mb-0"><%= stats.pendingOrders %></h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card card-glass p-3 text-center">
+        <h6 class="text-muted small mb-1">Preparing Orders</h6>
+        <h3 class="font-outfit fw-bold text-info mb-0"><%= stats.preparingOrders %></h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card card-glass p-3 text-center">
+        <h6 class="text-muted small mb-1">Pending Reservations</h6>
+        <h3 class="font-outfit fw-bold text-danger mb-0"><%= stats.pendingReservations %></h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card card-glass p-3 text-center">
+        <h6 class="text-muted small mb-1">Active Bookings</h6>
+        <h3 class="font-outfit fw-bold text-success mb-0"><%= stats.totalReservations %></h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Orders Queue (Left side - larger) -->
+    <div class="col-lg-8">
+      <!-- Active Orders Queue Card -->
+      <div class="card card-glass p-4 mb-4">
+        <h4 class="font-outfit fw-bold text-warning mb-4"><i class="fa-solid fa-receipt me-2"></i> Active Orders Queue</h4>
+        
+        <% if (orders && orders.length > 0) { %>
+          <div class="table-responsive">
+            <table class="table table-glass align-middle">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th class="text-end">Manage Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% orders.forEach(order => { %>
+                  <tr>
+                    <td>
+                      <div class="fw-bold text-light"><%= order.orderId %></div>
+                      <div class="text-muted small"><%= new Date(order.createdAt).toLocaleTimeString('en-IN', { timeStyle: 'short' }) %></div>
+                    </td>
+                    <td>
+                      <div class="fw-semibold text-light"><%= order.customer ? order.customer.name : 'Guest' %></div>
+                      <div class="text-muted small" style="max-width: 200px; overflow: hidden; text-overflow: ellipsis;"><%= order.items.map(i => `${i.quantity}x ${i.name}`).join(', ') %></div>
+                    </td>
+                    <td class="fw-bold text-warning">₹<%= order.total %></td>
+                    <td>
+                      <span class="badge-<%= order.orderStatus %>">
+                        <%= order.orderStatus.replace(/_/g, ' ') %>
+                      </span>
+                    </td>
+                    <td class="text-end">
+                      <!-- Status update actions -->
+                      <form action="/orders/orders/<%= order._id %>/status" method="POST" class="d-inline-flex gap-1 justify-content-end">
+                        <select name="status" class="form-select form-select-sm bg-transparent border-secondary text-light" style="width: 140px;" onchange="this.form.submit()">
+                          <option value="">-- Change --</option>
+                          <option value="placed" <%= order.orderStatus === 'placed' ? 'selected' : '' %>>Placed</option>
+                          <option value="preparing" <%= order.orderStatus === 'preparing' ? 'selected' : '' %>>Preparing</option>
+                          <option value="out_for_delivery" <%= order.orderStatus === 'out_for_delivery' ? 'selected' : '' %>>Out for Delivery</option>
+                          <option value="delivered" <%= order.orderStatus === 'delivered' ? 'selected' : '' %>>Delivered</option>
+                          <option value="cancelled" <%= order.orderStatus === 'cancelled' ? 'selected' : '' %>>Cancelled</option>
+                        </select>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <div class="text-center py-4 text-muted">
+            <i class="fa-solid fa-basket-shopping display-4 mb-3 d-block text-warning opacity-50"></i>
+            <p class="mb-0">No active kitchen orders at the moment.</p>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Reservations Queue Card -->
+      <div class="card card-glass p-4">
+        <h4 class="font-outfit fw-bold text-warning mb-4"><i class="fa-solid fa-chair me-2"></i> Table Reservations Queue</h4>
+        
+        <% if (reservations && reservations.length > 0) { %>
+          <div class="table-responsive">
+            <table class="table table-glass align-middle">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Customer</th>
+                  <th>Guests</th>
+                  <th>Time Slot</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% reservations.forEach(resv => { %>
+                  <tr>
+                    <td><div class="fw-bold text-light"><%= resv.reservationId %></div></td>
+                    <td>
+                      <div class="fw-semibold text-light"><%= resv.customer ? resv.customer.name : 'Unknown' %></div>
+                      <div class="text-muted small"><%= resv.customer ? resv.customer.phone : '-' %></div>
+                    </td>
+                    <td class="fw-bold text-warning"><%= resv.guests %></td>
+                    <td>
+                      <div class="fw-semibold text-light"><%= new Date(resv.dateTime).toLocaleDateString('en-IN', { dateStyle: 'short' }) %></div>
+                      <div class="text-muted small"><%= new Date(resv.dateTime).toLocaleTimeString('en-IN', { timeStyle: 'short' }) %></div>
+                    </td>
+                    <td>
+                      <span class="badge-<%= resv.status %>">
+                        <%= resv.status.charAt(0).toUpperCase() + resv.status.slice(1) %>
+                      </span>
+                    </td>
+                    <td class="text-end">
+                      <div class="d-flex gap-1 justify-content-end">
+                        <% if (resv.status === 'pending') { %>
+                          <form action="/reservations/status" method="POST" style="display:inline;">
+                            <input type="hidden" name="reservationId" value="<%= resv._id %>">
+                            <input type="hidden" name="status" value="confirmed">
+                            <button type="submit" class="btn btn-sm btn-outline-info rounded-pill px-2.5">Confirm</button>
+                          </form>
+                        <% } %>
+                        <% if (resv.status === 'confirmed') { %>
+                          <form action="/reservations/status" method="POST" style="display:inline;">
+                            <input type="hidden" name="reservationId" value="<%= resv._id %>">
+                            <input type="hidden" name="status" value="completed">
+                            <button type="submit" class="btn btn-sm btn-outline-success rounded-pill px-2.5">Arrived</button>
+                          </form>
+                        <% } %>
+                        <% if (['pending', 'confirmed'].includes(resv.status)) { %>
+                          <form action="/reservations/status" method="POST" style="display:inline;" onsubmit="return confirm('Cancel reservation?');">
+                            <input type="hidden" name="reservationId" value="<%= resv._id %>">
+                            <input type="hidden" name="status" value="cancelled">
+                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2.5">Cancel</button>
+                          </form>
+                        <% } %>
+                      </div>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <div class="text-center py-4 text-muted">
+            <i class="fa-regular fa-calendar display-4 mb-3 d-block text-warning opacity-50"></i>
+            <p class="mb-0">No active bookings scheduled for today.</p>
+          </div>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- Review Feed (Right side - smaller) -->
+    <div class="col-lg-4">
+      <div class="card card-glass p-4 h-100">
+        <h4 class="font-outfit fw-bold text-warning mb-4"><i class="fa-solid fa-comments me-2"></i> Recent Feedback</h4>
+        <div class="d-flex flex-column gap-3" style="max-height: 600px; overflow-y: auto;">
+          <% if (reviews && reviews.length > 0) { %>
+            <% reviews.forEach(review => { %>
+              <div class="p-3 bg-dark-subtle rounded-3 border border-dark-subtle">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div class="fw-semibold small text-light"><%= review.customer ? review.customer.name : 'Patron' %></div>
+                  <div class="stars-display small">
+                    <% for(let i = 0; i < 5; i++) { %>
+                      <i class="fa-<%= i < review.rating ? 'solid' : 'regular' %> fa-star text-warning"></i>
+                    <% } %>
+                  </div>
+                </div>
+                <div class="text-warning small fw-bold text-truncate mb-1">"<%- review.title || 'Feedback' %>"</div>
+                <p class="text-muted small mb-0 font-italic">"<%- review.comment %>"</p>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <p class="text-muted small text-center my-4">No feedback comments recorded yet.</p>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

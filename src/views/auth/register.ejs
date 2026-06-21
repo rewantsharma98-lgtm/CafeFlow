@@ -1,0 +1,50 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5 flex-grow-1 d-flex align-items-center justify-content-center">
+  <div class="card card-glass p-5 w-100 shadow-lg border-0" style="max-width: 520px;">
+    <div class="text-center mb-4">
+      <i class="fa-solid fa-mug-hot text-warning display-4 mb-2"></i>
+      <h2 class="font-outfit fw-bold">Create Account</h2>
+      <p class="text-muted small">Join CafeFlow to book private coffee events and post reviews</p>
+    </div>
+    
+    <form action="/auth/register" method="POST">
+      <div class="mb-3">
+        <label for="name" class="form-label text-muted small">Full Name</label>
+        <input type="text" class="form-control" id="name" name="name" required placeholder=" barista practitioner">
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label text-muted small">Email Address</label>
+        <input type="email" class="form-control" id="email" name="email" required placeholder="name@domain.com">
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label text-muted small">Phone Number (Optional)</label>
+        <input type="tel" class="form-control" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+      </div>
+      
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="password" class="form-label text-muted small">Password</label>
+          <input type="password" class="form-control" id="password" name="password" required placeholder="Min 6 chars">
+        </div>
+        <div class="col-md-6">
+          <label for="confirmPassword" class="form-label text-muted small">Confirm Password</label>
+          <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required placeholder="Repeat password">
+        </div>
+      </div>
+      
+      <button type="submit" class="btn btn-warning w-100 py-2.5 fw-bold rounded-pill mt-3">
+        Sign Up <i class="fa-solid fa-user-plus ms-1"></i>
+      </button>
+    </form>
+    
+    <div class="text-center mt-4">
+      <p class="text-muted small mb-0">Already registered? <a href="/auth/login" class="text-warning text-decoration-none fw-semibold">Sign In here</a></p>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

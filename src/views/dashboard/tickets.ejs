@@ -1,0 +1,126 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row g-4">
+    <!-- Sidebar Navigation -->
+    <div class="col-lg-3">
+      <div class="card card-glass p-4 border-0 mb-4 text-center">
+        <div class="position-relative d-inline-block mx-auto mb-3">
+          <img src="<%= userSession.profileImage || '/static/uploads/profiles/default-avatar.png' %>" class="avatar-large" alt="Avatar" onerror="this.src='/static/uploads/profiles/default-avatar.png'">
+        </div>
+        <h4 class="font-outfit fw-bold mb-1 text-light"><%= userSession.userName %></h4>
+        <span class="badge bg-secondary mb-3"><%= userSession.userRole.toUpperCase() %></span>
+        <hr class="border-secondary my-3">
+        <div class="list-group list-group-flush text-start">
+          <a href="/dashboard" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-gauge me-3"></i>Overview</a>
+          <a href="/dashboard/profile" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-user-pen me-3"></i>Edit Profile</a>
+          <a href="/dashboard/addresses" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-map-pin me-3"></i>Manage Addresses</a>
+          <a href="/dashboard/wishlist" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-heart me-3"></i>My Wishlist</a>
+          <a href="/dashboard/tickets" class="list-group-item list-group-item-action bg-transparent border-0 text-warning fw-semibold"><i class="fa-solid fa-envelope me-3 text-warning"></i>Support Tickets</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Support Content -->
+    <div class="col-lg-9">
+      <div class="row align-items-center mb-4">
+        <div class="col-md-6">
+          <h1 class="font-outfit fw-bold mb-1">Support Desk</h1>
+          <p class="text-muted mb-0">Track and submit assistance tickets to our Kolkata staff.</p>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+          <button class="btn btn-warning rounded-pill px-4" data-bs-toggle="collapse" data-bs-target="#newTicketForm">
+            <i class="fa-solid fa-life-ring me-1"></i> New Support Ticket
+          </button>
+        </div>
+      </div>
+
+      <!-- New Support Ticket Form -->
+      <div class="collapse mb-4" id="newTicketForm">
+        <div class="card card-glass p-4">
+          <h4 class="font-outfit fw-bold text-warning mb-3">Create New Ticket</h4>
+          <form action="/dashboard/tickets/create" method="POST">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label text-muted small">Category</label>
+                <select name="category" class="form-select bg-transparent border-secondary text-light">
+                  <option value="Billing">Billing & Payment Issues</option>
+                  <option value="Delivery">Order Delivery delays</option>
+                  <option value="Catering">Event Bookings / Catering</option>
+                  <option value="General">General cafe feedback</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-muted small">Priority</label>
+                <select name="priority" class="form-select bg-transparent border-secondary text-light">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label text-muted small">Subject</label>
+                <input type="text" name="subject" class="form-control bg-transparent border-secondary text-light" placeholder="Brief summary of your issue" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label text-muted small">Describe Your Issue</label>
+                <textarea name="message" class="form-control bg-transparent border-secondary text-light" rows="4" placeholder="Detail your query or order ID if relevant..." required></textarea>
+              </div>
+              <div class="col-12 text-end">
+                <button type="button" class="btn btn-outline-light rounded-pill px-4 me-2" data-bs-toggle="collapse" data-bs-target="#newTicketForm">Cancel</button>
+                <button type="submit" class="btn btn-warning rounded-pill px-4">Submit Ticket</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tickets History List -->
+      <div class="card card-glass p-4">
+        <h4 class="font-outfit fw-bold text-warning mb-4"><i class="fa-solid fa-list-check me-2"></i> Ticket History</h4>
+        <% if (tickets && tickets.length > 0) { %>
+          <div class="table-responsive">
+            <table class="table table-glass align-middle">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Category</th>
+                  <th>Subject</th>
+                  <th>Created Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% tickets.forEach(ticket => { %>
+                  <tr>
+                    <td class="fw-bold text-light"><%= ticket.ticketId %></td>
+                    <td><span class="badge bg-secondary"><%= ticket.category %></span></td>
+                    <td class="text-light fw-semibold" title="<%= ticket.message %>"><%= ticket.subject %></td>
+                    <td><%= new Date(ticket.createdAt).toLocaleDateString('en-IN', { dateStyle: 'medium' }) %></td>
+                    <td>
+                      <!-- Handle ticket status badges -->
+                      <% if (ticket.status === 'unread' || ticket.status === 'open') { %>
+                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle rounded-pill py-1 px-2.5 small">Open</span>
+                      <% } else { %>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill py-1 px-2.5 small">Resolved</span>
+                      <% } %>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <div class="text-center py-4 text-muted">
+            <i class="fa-solid fa-clipboard-list display-4 mb-3 d-block text-warning opacity-50"></i>
+            <p class="mb-0">You have no active support tickets.</p>
+          </div>
+        <% } %>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

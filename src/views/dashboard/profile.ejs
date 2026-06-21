@@ -1,0 +1,80 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row g-4">
+    <!-- Sidebar Navigation -->
+    <div class="col-lg-3">
+      <div class="card card-glass p-4 border-0 mb-4 text-center">
+        <div class="position-relative d-inline-block mx-auto mb-3">
+          <img src="<%= user.profileImage || '/static/uploads/profiles/default-avatar.png' %>" class="avatar-large" alt="<%= user.name %>" onerror="this.src='/static/uploads/profiles/default-avatar.png'">
+        </div>
+        <h4 class="font-outfit fw-bold mb-1 text-light"><%= user.name %></h4>
+        <span class="badge bg-secondary mb-3"><%= user.role.toUpperCase() %></span>
+        <hr class="border-secondary my-3">
+        <div class="list-group list-group-flush text-start">
+          <a href="/dashboard" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-gauge me-3"></i>Overview</a>
+          <a href="/dashboard/profile" class="list-group-item list-group-item-action bg-transparent border-0 text-warning fw-semibold"><i class="fa-solid fa-user-pen me-3 text-warning"></i>Edit Profile</a>
+          <a href="/dashboard/addresses" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-map-pin me-3"></i>Manage Addresses</a>
+          <a href="/dashboard/wishlist" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-heart me-3"></i>My Wishlist</a>
+          <a href="/dashboard/tickets" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-envelope me-3"></i>Support Tickets</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Details & Upload Options -->
+    <div class="col-lg-9">
+      <div class="row g-4">
+        <!-- Edit Profile Details Card -->
+        <div class="col-md-7">
+          <div class="card card-glass p-4 border-0">
+            <h3 class="font-outfit fw-bold text-warning mb-4">Edit Profile Info</h3>
+            <form action="/dashboard/profile" method="POST">
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="name" class="form-label text-muted small">Full Name</label>
+                  <input type="text" class="form-control bg-transparent border-secondary text-light" id="name" name="name" value="<%= user.name %>" required>
+                </div>
+                <div class="col-12">
+                  <label for="email" class="form-label text-muted small">Email Address</label>
+                  <input type="email" class="form-control bg-transparent border-secondary text-light" id="email" name="email" value="<%= user.email %>" required>
+                </div>
+                <div class="col-12">
+                  <label for="phone" class="form-label text-muted small">Phone Number</label>
+                  <input type="text" class="form-control bg-transparent border-secondary text-light" id="phone" name="phone" value="<%= user.phone || '' %>" placeholder="+91 98765 43210">
+                </div>
+                <div class="col-12 mt-4 text-end">
+                  <button type="submit" class="btn btn-warning px-4 rounded-pill fw-semibold">
+                    Save Profile Updates <i class="fa-solid fa-save ms-2"></i>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Avatar Image Upload Card -->
+        <div class="col-md-5">
+          <div class="card card-glass p-4 border-0 text-center">
+            <h5 class="font-outfit fw-bold text-light mb-3">Update Profile Picture</h5>
+            <div class="mb-4">
+              <img src="<%= user.profileImage || '/static/uploads/profiles/default-avatar.png' %>" class="avatar-large mx-auto d-block border border-secondary" alt="Current Avatar" style="width: 120px; height: 120px;" onerror="this.src='/static/uploads/profiles/default-avatar.png'">
+            </div>
+            
+            <form action="/dashboard/profile/image" method="POST" enctype="multipart/form-data">
+              <div class="mb-3">
+                <input class="form-control form-control-sm" type="file" id="profileImage" name="profileImage" required>
+                <div class="form-text text-muted small mt-1">Accepts JPEG, PNG, GIF, WebP (Max 5MB)</div>
+              </div>
+              <button type="submit" class="btn btn-warning btn-sm w-100 rounded-pill">
+                <i class="fa-solid fa-cloud-arrow-up me-1"></i> Upload New Photo
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

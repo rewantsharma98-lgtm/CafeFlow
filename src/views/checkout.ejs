@@ -1,0 +1,175 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="container my-5">
+  <div class="mb-5 text-center text-md-start">
+    <span class="text-warning fw-semibold">Final Steps</span>
+    <h1 class="display-4 font-outfit fw-extrabold">Checkout</h1>
+  </div>
+
+  <form action="/orders/checkout" method="POST" id="checkoutForm">
+    <div class="row g-4">
+      <!-- Address & Payment details -->
+      <div class="col-lg-7">
+        <div class="card card-glass p-4 mb-4">
+          <h3 class="font-outfit fw-bold text-warning mb-4"><i class="fa-solid fa-map-pin me-2"></i> Delivery Address</h3>
+          
+          <!-- Default addresses dropdown selection if user has address records saved -->
+          <% if (user.addresses && user.addresses.length > 0) { %>
+            <div class="mb-4">
+              <label class="form-label text-muted small">Select Saved Address</label>
+              <select class="form-select bg-dark-subtle border-secondary text-light font-inter" id="savedAddressSelector">
+                <option value="">-- Choose saved address --</option>
+                <% user.addresses.forEach((addr, index) => { %>
+                  <option value="<%= index %>" data-line1="<%= addr.line1 %>" data-line2="<%= addr.line2 %>" data-city="<%= addr.city %>" data-state="<%= addr.state %>" data-pincode="<%= addr.pincode %>">
+                    <%= addr.label %>: <%= addr.line1 %>, <%= addr.city %> (<%= addr.pincode %>)
+                  </option>
+                <% }) %>
+              </select>
+            </div>
+          <% } %>
+
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label text-muted small">Address Line 1 *</label>
+              <input type="text" name="line1" id="line1" class="form-control bg-transparent border-secondary text-light font-inter" placeholder="Flat, House no., Apartment" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label text-muted small">Address Line 2</label>
+              <input type="text" name="line2" id="line2" class="form-control bg-transparent border-secondary text-light font-inter" placeholder="Area, Street, Sector, LandMark">
+            </div>
+            <div class="col-md-5">
+              <label class="form-label text-muted small">City *</label>
+              <input type="text" name="city" id="city" class="form-control bg-transparent border-secondary text-light font-inter" placeholder="Kolkata" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-muted small">State *</label>
+              <input type="text" name="state" id="state" class="form-control bg-transparent border-secondary text-light font-inter" placeholder="West Bengal" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label text-muted small">Pincode *</label>
+              <input type="text" name="pincode" id="pincode" class="form-control bg-transparent border-secondary text-light font-inter" placeholder="700091" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-glass p-4 mb-4">
+          <h3 class="font-outfit fw-bold text-warning mb-4"><i class="fa-solid fa-credit-card me-2"></i> Payment Method</h3>
+          <div class="form-check mb-3">
+            <input class="form-check-input payment-radio" type="radio" name="paymentMethod" id="payCOD" value="COD" checked>
+            <label class="form-check-label text-light font-outfit" for="payCOD">
+              Cash on Delivery (COD)
+            </label>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input payment-radio" type="radio" name="paymentMethod" id="payUPI" value="UPI">
+            <label class="form-check-label text-light font-outfit" for="payUPI">
+              UPI Transfer (GPay / PhonePe / Paytm)
+            </label>
+          </div>
+
+          <!-- Simulated UPI Payment details -->
+          <div id="upiDetailsPanel" class="p-3 bg-dark-subtle border border-dark-subtle rounded-3 mb-3 d-none">
+            <h6 class="font-outfit text-warning fw-bold mb-2">Simulated UPI Gateway</h6>
+            <p class="text-muted small mb-2">Please scan or send ₹<%= total %> to UPI VPA: <strong>cafeflow@ybl</strong>. Then input the reference ID below.</p>
+            <div class="mb-3">
+              <label class="form-label text-muted small">UPI Transaction ID / Ref Number</label>
+              <input type="text" name="upiId" id="upiId" class="form-control bg-transparent border-secondary text-light font-inter" placeholder="e.g. 123456789012">
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-glass p-4 mb-4">
+          <h3 class="font-outfit fw-bold text-warning mb-4"><i class="fa-solid fa-pen me-2"></i> Cooking Instructions</h3>
+          <textarea name="notes" class="form-control bg-transparent border-secondary text-light font-inter" rows="2" placeholder="e.g. Please make it extra hot, no sugar, or leave it at the gate."></textarea>
+        </div>
+      </div>
+
+      <!-- Final Cart Summary Details -->
+      <div class="col-lg-5">
+        <div class="card card-glass p-4">
+          <h3 class="font-outfit fw-bold text-warning mb-4">Final Summary</h3>
+          <div class="d-flex flex-column gap-3 mb-4">
+            <% cart.forEach(item => { %>
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="text-muted font-inter small"><%= item.quantity %>x</span>
+                  <span class="text-light font-outfit text-truncate" style="max-width: 200px;"><%= item.name %></span>
+                </div>
+                <span class="text-warning">₹<%= item.price * item.quantity %></span>
+              </div>
+            <% }) %>
+          </div>
+
+          <hr class="border-secondary my-3">
+          
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Subtotal</span>
+            <span>₹<%= subtotal %></span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">GST (5%)</span>
+            <span>₹<%= gst %></span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Delivery Charges</span>
+            <span>₹<%= deliveryCharge %></span>
+          </div>
+          <% if (discount > 0) { %>
+            <div class="d-flex justify-content-between mb-2 text-success">
+              <span>Discount</span>
+              <span>-₹<%= discount %></span>
+            </div>
+          <% } %>
+
+          <hr class="border-secondary my-3">
+          
+          <div class="d-flex justify-content-between mb-4">
+            <h5 class="font-outfit fw-bold text-light mb-0">Payable Total</h5>
+            <h5 class="font-outfit fw-bold text-warning mb-0">₹<%= total %></h5>
+          </div>
+
+          <button type="submit" class="btn btn-warning w-100 py-3 rounded-pill fw-bold">Place Order <i class="fa-solid fa-mug-hot ms-2 animate-bounce"></i></button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Address Selector Autofiller
+  const selector = document.getElementById('savedAddressSelector');
+  if(selector) {
+    selector.addEventListener('change', (e) => {
+      const opt = e.target.options[e.target.selectedIndex];
+      if(opt.value !== '') {
+        document.getElementById('line1').value = opt.dataset.line1;
+        document.getElementById('line2').value = opt.dataset.line2 || '';
+        document.getElementById('city').value = opt.dataset.city;
+        document.getElementById('state').value = opt.dataset.state;
+        document.getElementById('pincode').value = opt.dataset.pincode;
+      }
+    });
+  }
+
+  // Payment Selector Toggles
+  const radios = document.querySelectorAll('.payment-radio');
+  const upiPanel = document.getElementById('upiDetailsPanel');
+  const upiInput = document.getElementById('upiId');
+
+  radios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      if(radio.value === 'UPI') {
+        upiPanel.classList.remove('d-none');
+        upiInput.setAttribute('required', 'true');
+      } else {
+        upiPanel.classList.add('d-none');
+        upiInput.removeAttribute('required');
+      }
+    });
+  });
+});
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="mb-5 text-center text-md-start">
+    <h1 class="font-outfit fw-bold mb-1">Cafe Staff Directory</h1>
+    <p class="text-muted mb-0">View all barista and CRM staff accounts currently assigned to CafeFlow.</p>
+  </div>
+
+  <div class="card card-glass p-4">
+    <% if (staff && staff.length > 0) { %>
+      <div class="table-responsive">
+        <table class="table table-glass align-middle">
+          <thead>
+            <tr>
+              <th>Staff Member</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Role</th>
+              <th>Joined Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% staff.forEach(s => { %>
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <img src="<%= s.profileImage || '/static/uploads/profiles/default-avatar.png' %>" class="avatar-small me-3" alt="<%= s.name %>" onerror="this.src='/static/uploads/profiles/default-avatar.png'">
+                    <div>
+                      <div class="fw-bold text-light"><%= s.name %></div>
+                      <div class="text-muted small">ID: <%= s._id %></div>
+                    </div>
+                  </div>
+                </td>
+                <td><%= s.email %></td>
+                <td><%= s.phone || '-' %></td>
+                <td>
+                  <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-bold font-outfit">STAFF</span>
+                </td>
+                <td class="small text-muted"><%= new Date(s.createdAt).toLocaleDateString('en-IN', { dateStyle: 'medium' }) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <div class="text-center py-5 text-muted">
+        <i class="fa-solid fa-user-tie display-4 mb-3 d-block text-warning opacity-50"></i>
+        <h5 class="text-muted mb-0">No staff members found.</h5>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

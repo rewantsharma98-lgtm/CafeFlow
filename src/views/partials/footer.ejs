@@ -1,0 +1,51 @@
+  <footer class="footer mt-auto py-5 bg-dark-subtle border-top border-dark-subtle">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <h5 class="font-outfit fw-bold text-warning mb-3">Cafe<span class="text-light">Flow</span></h5>
+          <p class="text-muted small">Experience premium artisanal brewing, locally sourced Indian coffee beans, and automated table reservations at Kolkata's favorite café chain.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#" class="text-muted hover-warning"><i class="fa-brands fa-facebook-f fs-5"></i></a>
+            <a href="#" class="text-muted hover-warning"><i class="fa-brands fa-instagram fs-5"></i></a>
+            <a href="#" class="text-muted hover-warning"><i class="fa-brands fa-twitter fs-5"></i></a>
+            <a href="#" class="text-muted hover-warning"><i class="fa-brands fa-linkedin-in fs-5"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6 class="font-outfit fw-semibold text-light mb-3">Quick Links</h6>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="/menu" class="text-muted text-decoration-none hover-warning">Our Menu</a></li>
+            <li><a href="/blog" class="text-muted text-decoration-none hover-warning">Café Blog</a></li>
+            <li><a href="/reviews" class="text-muted text-decoration-none hover-warning">Reviews</a></li>
+            <li><a href="/contact" class="text-muted text-decoration-none hover-warning">Support Desk</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="font-outfit fw-semibold text-light mb-3">Kolkata Flagship</h6>
+          <p class="text-muted small mb-1"><i class="fa-solid fa-map-location-dot me-2 text-warning"></i> Sector V, Salt Lake City, Kolkata, West Bengal - 700091</p>
+          <p class="text-muted small mb-1"><i class="fa-solid fa-phone me-2 text-warning"></i> +91 98765 43210</p>
+          <p class="text-muted small"><i class="fa-solid fa-envelope me-2 text-warning"></i> contact@cafeflow.in</p>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="font-outfit fw-semibold text-light mb-3">Join our newsletter</h6>
+          <p class="text-muted small">Subscribe to get special discounts and seasonal offers.</p>
+          <form action="/contact" method="POST" class="input-group">
+            <input type="email" name="email" class="form-control form-control-sm bg-transparent border-secondary text-light font-inter" placeholder="Your email" required>
+            <input type="hidden" name="name" value="Newsletter Subscriber">
+            <input type="hidden" name="subject" value="Newsletter Subscription">
+            <input type="hidden" name="message" value="Please subscribe me to your mailing list.">
+            <button class="btn btn-warning btn-sm fw-semibold" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="text-center">
+        <span class="text-muted font-outfit small">© <%= new Date().getFullYear() %> CafeFlow SaaS. All Rights Reserved. DevLab Security Training Environment.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

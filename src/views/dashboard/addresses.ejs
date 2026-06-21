@@ -1,0 +1,126 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row g-4">
+    <!-- Sidebar Navigation -->
+    <div class="col-lg-3">
+      <div class="card card-glass p-4 border-0 mb-4 text-center">
+        <div class="position-relative d-inline-block mx-auto mb-3">
+          <img src="<%= user.profileImage || '/static/uploads/profiles/default-avatar.png' %>" class="avatar-large" alt="<%= user.name %>" onerror="this.src='/static/uploads/profiles/default-avatar.png'">
+        </div>
+        <h4 class="font-outfit fw-bold mb-1 text-light"><%= user.name %></h4>
+        <span class="badge bg-secondary mb-3"><%= user.role.toUpperCase() %></span>
+        <hr class="border-secondary my-3">
+        <div class="list-group list-group-flush text-start">
+          <a href="/dashboard" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-gauge me-3"></i>Overview</a>
+          <a href="/dashboard/profile" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-user-pen me-3"></i>Edit Profile</a>
+          <a href="/dashboard/addresses" class="list-group-item list-group-item-action bg-transparent border-0 text-warning fw-semibold"><i class="fa-solid fa-map-pin me-3 text-warning"></i>Manage Addresses</a>
+          <a href="/dashboard/wishlist" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-heart me-3"></i>My Wishlist</a>
+          <a href="/dashboard/tickets" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-envelope me-3"></i>Support Tickets</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Address Content -->
+    <div class="col-lg-9">
+      <div class="row align-items-center mb-4">
+        <div class="col-md-6">
+          <h1 class="font-outfit fw-bold mb-1">My Addresses</h1>
+          <p class="text-muted mb-0">Add and manage shipping addresses for online coffee orders.</p>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+          <button class="btn btn-warning rounded-pill px-4" data-bs-toggle="collapse" data-bs-target="#addAddressForm">
+            <i class="fa-solid fa-plus me-1"></i> Add New Address
+          </button>
+        </div>
+      </div>
+
+      <!-- Add Address Collapse Form -->
+      <div class="collapse mb-4" id="addAddressForm">
+        <div class="card card-glass p-4">
+          <h4 class="font-outfit fw-bold text-warning mb-3">New Address Details</h4>
+          <form action="/dashboard/addresses/add" method="POST">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label text-muted small">Address Label</label>
+                <input type="text" name="label" class="form-control bg-transparent border-secondary text-light" placeholder="e.g. Home, Office, Gym" required>
+              </div>
+              <div class="col-md-8">
+                <label class="form-label text-muted small">Address Line 1</label>
+                <input type="text" name="line1" class="form-control bg-transparent border-secondary text-light" placeholder="House no., Apartment, Building" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label text-muted small">Address Line 2 (Optional)</label>
+                <input type="text" name="line2" class="form-control bg-transparent border-secondary text-light" placeholder="Street name, landmark, locality">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label text-muted small">City</label>
+                <input type="text" name="city" class="form-control bg-transparent border-secondary text-light" placeholder="Kolkata" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label text-muted small">State</label>
+                <input type="text" name="state" class="form-control bg-transparent border-secondary text-light" placeholder="West Bengal" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label text-muted small">Pincode</label>
+                <input type="text" name="pincode" class="form-control bg-transparent border-secondary text-light" placeholder="700091" required>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="isDefault" value="true" id="isDefaultCheck">
+                  <label class="form-check-label text-muted" for="isDefaultCheck">
+                    Set as default shipping address
+                  </label>
+                </div>
+              </div>
+              <div class="col-12 text-end">
+                <button type="button" class="btn btn-outline-light rounded-pill px-4 me-2" data-bs-toggle="collapse" data-bs-target="#addAddressForm">Cancel</button>
+                <button type="submit" class="btn btn-warning rounded-pill px-4">Save Address</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Address Cards Grid -->
+      <div class="row g-3">
+        <% if (user.addresses && user.addresses.length > 0) { %>
+          <% user.addresses.forEach(addr => { %>
+            <div class="col-md-6">
+              <div class="card card-glass h-100 p-4 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="badge bg-warning text-dark fw-bold font-outfit px-3 py-1.5 rounded-pill"><%= addr.label %></span>
+                    <% if (addr.isDefault) { %>
+                      <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 small">Default</span>
+                    <% } %>
+                  </div>
+                  <p class="text-light mb-1 fw-semibold font-inter"><%= addr.line1 %></p>
+                  <% if (addr.line2) { %>
+                    <p class="text-muted small mb-1"><%= addr.line2 %></p>
+                  <% } %>
+                  <p class="text-muted small mb-0"><%= addr.city %>, <%= addr.state %> - <%= addr.pincode %></p>
+                </div>
+                <div class="text-end mt-4 pt-3 border-top border-dark-subtle">
+                  <form action="/dashboard/addresses/delete/<%= addr._id %>" method="POST" onsubmit="return confirm('Are you sure you want to delete this address?');" class="d-inline">
+                    <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3"><i class="fa-solid fa-trash-can me-1"></i> Delete</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <div class="col-12 text-center py-5 card card-glass">
+            <i class="fa-solid fa-map-location display-4 mb-3 d-block text-warning opacity-50"></i>
+            <h5 class="text-muted mb-0">No shipping addresses saved yet.</h5>
+            <p class="text-muted small">Save addresses now to checkout quickly during ordering!</p>
+          </div>
+        <% } %>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

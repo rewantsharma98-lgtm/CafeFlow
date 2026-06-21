@@ -1,0 +1,83 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row g-4">
+    <!-- Sidebar Navigation -->
+    <div class="col-lg-3">
+      <div class="card card-glass p-4 border-0 mb-4 text-center">
+        <div class="position-relative d-inline-block mx-auto mb-3">
+          <img src="<%= userSession.profileImage || '/static/uploads/profiles/default-avatar.png' %>" class="avatar-large" alt="Avatar" onerror="this.src='/static/uploads/profiles/default-avatar.png'">
+        </div>
+        <h4 class="font-outfit fw-bold mb-1 text-light"><%= userSession.userName %></h4>
+        <span class="badge bg-secondary mb-3"><%= userSession.userRole.toUpperCase() %></span>
+        <hr class="border-secondary my-3">
+        <div class="list-group list-group-flush text-start">
+          <a href="/dashboard" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-gauge me-3"></i>Overview</a>
+          <a href="/dashboard/profile" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-user-pen me-3"></i>Edit Profile</a>
+          <a href="/dashboard/addresses" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-map-pin me-3"></i>Manage Addresses</a>
+          <a href="/dashboard/wishlist" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-heart me-3"></i>My Wishlist</a>
+          <a href="/dashboard/tickets" class="list-group-item list-group-item-action bg-transparent border-0 text-light hover-warning"><i class="fa-solid fa-envelope me-3"></i>Support Tickets</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders List Main Area -->
+    <div class="col-lg-9">
+      <div class="mb-4">
+        <h1 class="font-outfit fw-bold mb-1">My Orders</h1>
+        <p class="text-muted mb-0">Browse and track your delivery and dine-in orders history.</p>
+      </div>
+
+      <div class="card card-glass p-4">
+        <% if (orders && orders.length > 0) { %>
+          <div class="table-responsive">
+            <table class="table table-glass align-middle">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date & Time</th>
+                  <th>Items</th>
+                  <th>Total Payable</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% orders.forEach(order => { %>
+                  <tr>
+                    <td class="fw-bold text-light"><%= order.orderId %></td>
+                    <td><%= new Date(order.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) %></td>
+                    <td class="text-muted small text-truncate" style="max-width: 250px;" title="<%= order.items.map(i => `${i.quantity}x ${i.name}`).join(', ') %>">
+                      <%= order.items.map(i => `${i.quantity}x ${i.name}`).join(', ') %>
+                    </td>
+                    <td class="fw-bold text-warning">₹<%= order.total %></td>
+                    <td>
+                      <span class="badge-<%= order.orderStatus %>">
+                        <%= order.orderStatus.replace(/_/g, ' ') %>
+                      </span>
+                    </td>
+                    <td class="text-end">
+                      <a href="/orders/orders/<%= order._id %>" class="btn btn-outline-warning btn-sm rounded-pill px-3">
+                        Track Details <i class="fa-solid fa-chevron-right ms-1"></i>
+                      </a>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <div class="text-center py-5 text-muted">
+            <i class="fa-solid fa-receipt display-4 mb-3 d-block text-warning opacity-50"></i>
+            <h5 class="text-muted mb-0">You have no order records yet.</h5>
+            <p class="text-muted small mt-2">Browse our menu and place your first food order today!</p>
+            <a href="/menu" class="btn btn-warning rounded-pill mt-3 px-4">Browse Menu</a>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,146 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="container my-5">
+  <!-- Search & Title -->
+  <div class="row align-items-center mb-5">
+    <div class="col-lg-6 mb-3 mb-lg-0 text-center text-lg-start">
+      <span class="text-warning fw-semibold">Freshly Brewed & Cooked</span>
+      <h1 class="display-4 font-outfit fw-extrabold">Our Artisanal Menu</h1>
+    </div>
+    <div class="col-lg-6">
+      <form action="/menu" method="GET" class="d-flex gap-2">
+        <input type="hidden" name="category" value="<%= activeCategory %>">
+        <div class="input-group">
+          <span class="input-group-text bg-dark-subtle border-secondary text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input type="text" name="q" class="form-control bg-dark-subtle border-secondary text-light font-inter" placeholder="Search menu items..." value="<%= search %>">
+        </div>
+        <button type="submit" class="btn btn-warning px-4">Search</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Pills -->
+  <div class="d-flex flex-wrap gap-2 justify-content-center mb-5">
+    <% categories.forEach(cat => { %>
+      <a href="/menu?category=<%= cat %>&q=<%= search %>" class="category-pill <%= activeCategory === cat ? 'active' : '' %>">
+        <%= cat %>
+      </a>
+    <% }) %>
+  </div>
+
+  <!-- Menu Grid -->
+  <% if (items.length === 0) { %>
+    <div class="text-center py-5">
+      <i class="fa-solid fa-mug-xmark text-muted display-1 mb-3"></i>
+      <h3 class="font-outfit fw-bold text-muted">No items found matching your filters</h3>
+      <p class="text-muted">Try clearing the search or choosing another category.</p>
+      <a href="/menu" class="btn btn-warning mt-3 rounded-pill">View All Items</a>
+    </div>
+  <% } else { %>
+    
+    <% if (activeCategory === 'All') { %>
+      <!-- Render by Grouped Categories -->
+      <% Object.keys(grouped).forEach(catName => { %>
+        <% if (grouped[catName].length > 0) { %>
+          <div class="mb-5">
+            <h3 class="font-outfit fw-bold text-warning mb-4 border-bottom border-dark-subtle pb-2"><%= catName %></h3>
+            <div class="row g-4">
+              <% grouped[catName].forEach(item => { %>
+                <div class="col-md-4 col-lg-3">
+                  <div class="card card-glass h-100 overflow-hidden d-flex flex-column">
+                    <div class="menu-img-container">
+                      <img src="<%= item.image %>" class="menu-img" alt="<%= item.name %>" onerror="this.src='https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400'">
+                      <span class="position-absolute top-2 left-2 badge bg-dark bg-opacity-70 m-2">
+                        <% if(item.isVeg) { %>
+                          <span class="badge-veg"></span>
+                        <% } else { %>
+                          <span class="badge-nonveg"></span>
+                        <% } %>
+                      </span>
+                      <% if(item.isBestseller) { %>
+                        <span class="position-absolute top-2 start-0 translate-middle-y badge bg-danger text-light ms-2 mt-4 font-outfit small fw-bold">BESTSELLER</span>
+                      <% } %>
+                    </div>
+                    <div class="card-body p-3 d-flex flex-column flex-grow-1">
+                      <h5 class="font-outfit fw-bold mb-1"><%= item.name %></h5>
+                      <p class="text-muted small mb-2 flex-grow-1 text-truncate" style="max-height: 40px;"><%= item.description %></p>
+                      
+                      <div class="d-flex align-items-center justify-content-between mt-auto">
+                        <span class="fw-bold text-warning font-outfit fs-5">₹<%= item.price %></span>
+                        <div class="stars-display small">
+                          <i class="fa-solid fa-star"></i> <span class="text-light text-opacity-75 small"><%= item.rating %></span>
+                        </div>
+                      </div>
+                      
+                      <div class="mt-3">
+                        <% if(item.isAvailable) { %>
+                          <form action="/orders/cart/add" method="POST" class="d-flex gap-2">
+                            <input type="hidden" name="itemId" value="<%= item._id %>">
+                            <input type="number" name="quantity" value="1" min="1" max="10" class="form-control form-control-sm bg-transparent border-secondary text-center text-light font-inter" style="width: 60px;">
+                            <button type="submit" class="btn btn-warning btn-sm w-100 rounded-pill"><i class="fa-solid fa-cart-plus me-1"></i> Add</button>
+                          </form>
+                        <% } else { %>
+                          <button class="btn btn-outline-secondary btn-sm w-100 rounded-pill" disabled>Sold Out</button>
+                        <% } %>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        <% } %>
+      <% }) %>
+    <% } else { %>
+      <!-- Render Single Category Grid -->
+      <div class="row g-4">
+        <% items.forEach(item => { %>
+          <div class="col-md-4 col-lg-3">
+            <div class="card card-glass h-100 overflow-hidden d-flex flex-column">
+              <div class="menu-img-container">
+                <img src="<%= item.image %>" class="menu-img" alt="<%= item.name %>" onerror="this.src='https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400'">
+                <span class="position-absolute top-2 left-2 badge bg-dark bg-opacity-70 m-2">
+                  <% if(item.isVeg) { %>
+                    <span class="badge-veg"></span>
+                  <% } else { %>
+                    <span class="badge-nonveg"></span>
+                  <% } %>
+                </span>
+                <% if(item.isBestseller) { %>
+                  <span class="position-absolute top-2 start-0 translate-middle-y badge bg-danger text-light ms-2 mt-4 font-outfit small fw-bold">BESTSELLER</span>
+                <% } %>
+              </div>
+              <div class="card-body p-3 d-flex flex-column flex-grow-1">
+                <h5 class="font-outfit fw-bold mb-1"><%= item.name %></h5>
+                <p class="text-muted small mb-2 flex-grow-1 text-truncate" style="max-height: 40px;"><%= item.description %></p>
+                
+                <div class="d-flex align-items-center justify-content-between mt-auto">
+                  <span class="fw-bold text-warning font-outfit fs-5">₹<%= item.price %></span>
+                  <div class="stars-display small">
+                    <i class="fa-solid fa-star"></i> <span class="text-light text-opacity-75 small"><%= item.rating %></span>
+                  </div>
+                </div>
+                
+                <div class="mt-3">
+                  <% if(item.isAvailable) { %>
+                    <form action="/orders/cart/add" method="POST" class="d-flex gap-2">
+                      <input type="hidden" name="itemId" value="<%= item._id %>">
+                      <input type="number" name="quantity" value="1" min="1" max="10" class="form-control form-control-sm bg-transparent border-secondary text-center text-light font-inter" style="width: 60px;">
+                      <button type="submit" class="btn btn-warning btn-sm w-100 rounded-pill"><i class="fa-solid fa-cart-plus me-1"></i> Add</button>
+                    </form>
+                  <% } else { %>
+                    <button class="btn btn-outline-secondary btn-sm w-100 rounded-pill" disabled>Sold Out</button>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

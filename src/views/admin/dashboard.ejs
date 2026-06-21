@@ -1,0 +1,177 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row align-items-center mb-5">
+    <div class="col">
+      <h1 class="font-outfit fw-bold mb-1">Admin Command Center</h1>
+      <p class="text-muted mb-0">System dashboard, statistics, reviews, and logs.</p>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="row g-4 mb-5">
+    <div class="col-md-2.4 col-sm-6">
+      <div class="card card-glass p-3 text-center border-0">
+        <h6 class="text-muted small mb-1">Total Customers</h6>
+        <h3 class="font-outfit fw-bold text-light mb-0"><%= stats.customers %></h3>
+      </div>
+    </div>
+    <div class="col-md-2.4 col-sm-6">
+      <div class="card card-glass p-3 text-center border-0">
+        <h6 class="text-muted small mb-1">Barista Staff</h6>
+        <h3 class="font-outfit fw-bold text-warning mb-0"><%= stats.staff %></h3>
+      </div>
+    </div>
+    <div class="col-md-2.4 col-sm-6">
+      <div class="card card-glass p-3 text-center border-0">
+        <h6 class="text-muted small mb-1">Total Bookings</h6>
+        <h3 class="font-outfit fw-bold text-primary mb-0"><%= stats.appointments %></h3>
+      </div>
+    </div>
+    <div class="col-md-2.4 col-sm-6">
+      <div class="card card-glass p-3 text-center border-0">
+        <h6 class="text-muted small mb-1">Reviews Collected</h6>
+        <h3 class="font-outfit fw-bold text-success mb-0"><%= stats.reviews %></h3>
+      </div>
+    </div>
+    <div class="col-md-2.4 col-sm-6">
+      <div class="card card-glass p-3 text-center border-0">
+        <h6 class="text-muted small mb-1">Support Tickets</h6>
+        <h3 class="font-outfit fw-bold text-danger mb-0"><%= stats.messages %></h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Recent Appointments -->
+    <div class="col-lg-6">
+      <div class="card card-glass p-4 h-100">
+        <h4 class="font-outfit fw-bold mb-3"><i class="fa-solid fa-calendar-check text-warning me-2"></i> Recent Bookings</h4>
+        <% if (recentAppointments && recentAppointments.length > 0) { %>
+          <div class="table-responsive">
+            <table class="table table-glass align-middle">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Service</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% recentAppointments.forEach(app => { %>
+                  <tr>
+                    <td><%= app.customer ? app.customer.name : 'Unknown' %></td>
+                    <td class="small"><%= new Date(app.dateTime).toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' }) %></td>
+                    <td class="small"><%= app.service %></td>
+                    <td>
+                      <span class="badge-<%= app.status %>" style="font-size:0.75rem;">
+                        <%= app.status %>
+                      </span>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <p class="text-muted small mb-0">No recent bookings found.</p>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- Recent Reviews -->
+    <div class="col-lg-6">
+      <div class="card card-glass p-4 h-100">
+        <h4 class="font-outfit fw-bold mb-3"><i class="fa-solid fa-star text-warning me-2"></i> Recent Feedback</h4>
+        <% if (recentReviews && recentReviews.length > 0) { %>
+          <div class="table-responsive">
+            <table class="table table-glass align-middle">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Rating</th>
+                  <th>Comment</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% recentReviews.forEach(review => { %>
+                  <tr>
+                    <td><%= review.customer ? review.customer.name : 'Unknown' %></td>
+                    <td>
+                      <div class="text-warning small">
+                        <% for(let i = 0; i < 5; i++) { %>
+                          <i class="fa-<%= i < review.rating ? 'solid' : 'regular' %> fa-star"></i>
+                        <% } %>
+                      </div>
+                    </td>
+                    <td class="text-truncate small" style="max-width: 150px;" title="<%= review.comment %>"><%= review.comment %></td>
+                    <td>
+                      <form action="/reviews/toggle" method="POST" style="display:inline;">
+                        <input type="hidden" name="reviewId" value="<%= review._id %>">
+                        <input type="hidden" name="isPublic" value="<%= review.isPublic ? 'false' : 'true' %>">
+                        <button type="submit" class="btn btn-xs <%= review.isPublic ? 'btn-outline-danger' : 'btn-outline-success' %> rounded-pill py-0 px-2" style="font-size: 0.7rem;">
+                          <%= review.isPublic ? 'Hide' : 'Show' %>
+                        </button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <p class="text-muted small mb-0">No reviews yet.</p>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- Support Tickets / Contact Messages -->
+    <div class="col-lg-12">
+      <div class="card card-glass p-4">
+        <h4 class="font-outfit fw-bold mb-3"><i class="fa-solid fa-envelope text-warning me-2"></i> Active Support Tickets</h4>
+        <% if (recentMessages && recentMessages.length > 0) { %>
+          <div class="table-responsive">
+            <table class="table table-glass align-middle">
+              <thead>
+                <tr>
+                  <th>Sender</th>
+                  <th>Email</th>
+                  <th>Subject</th>
+                  <th>Message</th>
+                  <th>Submitted</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% recentMessages.forEach(msg => { %>
+                  <tr>
+                    <td class="fw-bold"><%= msg.name %></td>
+                    <td><a href="mailto:<%= msg.email %>" class="text-warning text-decoration-none small"><%= msg.email %></a></td>
+                    <td class="small fw-semibold"><%= msg.subject %></td>
+                    <td class="small text-muted" style="max-width: 300px;"><%= msg.message %></td>
+                    <td class="small text-muted"><%= new Date(msg.createdAt).toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' }) %></td>
+                    <td class="text-end">
+                      <form action="/admin/message/delete" method="POST" onsubmit="return confirm('Delete this support message?');" style="display:inline;">
+                        <input type="hidden" name="messageId" value="<%= msg._id %>">
+                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3">
+                          <i class="fa-solid fa-trash-can"></i> Delete
+                        </button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <p class="text-muted small mb-0">No active support requests.</p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

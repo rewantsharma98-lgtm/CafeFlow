@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="container my-5 flex-grow-1 d-flex align-items-center justify-content-center">
+  <div class="text-center p-5 card-glass max-w-lg bg-glass">
+    <div class="text-danger display-1 mb-4"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <h2 class="font-outfit fw-bold mb-3">System Exception Occurred</h2>
+    <p class="text-muted mb-4">
+      An unexpected error occurred during processing. Please try again later. The server logs contain error details.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="/" class="btn btn-warning rounded-pill px-4">Go Home</a>
+      <a href="/contact" class="btn btn-outline-light rounded-pill px-4">Contact Support</a>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

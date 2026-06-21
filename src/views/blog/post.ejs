@@ -1,0 +1,79 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <!-- Reflected XSS Vulnerability Trigger Point -->
+  <% if (searchQuery) { %>
+    <div class="alert alert-secondary border-0 bg-dark-subtle p-3 rounded-3 mb-4">
+      <i class="fa-solid fa-magnifying-glass text-warning me-2"></i>
+      <!-- Vulnerable unescaped output using EJS raw tag <%- -->
+      Filtered article content showing search matches for: <strong><%- searchQuery %></strong>
+    </div>
+  <% } %>
+
+  <div class="row g-4">
+    <!-- Main Content -->
+    <div class="col-lg-8">
+      <div class="card card-glass p-4 p-md-5">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <span class="badge bg-warning text-dark fw-bold"><%= post.category %></span>
+          <span class="text-muted small"><%= post.publishedAt.toDateString() %></span>
+          <span class="text-muted small">• <%= post.readTime %> min read</span>
+        </div>
+        
+        <h1 class="display-4 font-outfit fw-extrabold mb-4"><%= post.title %></h1>
+        
+        <div class="mb-4 text-center">
+          <img src="<%= post.coverImage %>" class="img-fluid rounded-4 shadow" alt="<%= post.title %>" style="width: 100%; max-height: 400px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=80&w=800'">
+        </div>
+
+        <div class="post-content font-inter text-muted-light lh-lg" style="font-size: 1.1rem; color: #dfdfdf;">
+          <!-- Since blog content can contain markdown/HTML structures, we render it raw, but this is the article body -->
+          <%- post.content %>
+        </div>
+        
+        <hr class="border-secondary my-5">
+        
+        <div class="d-flex align-items-center gap-3">
+          <i class="fa-solid fa-circle-user fs-1 text-warning"></i>
+          <div>
+            <h6 class="mb-0 fw-bold text-light">Written by <%= post.author %></h6>
+            <span class="text-muted small">Barista Coach & Roaster Expert, CafeFlow Kolkata</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar / Related Posts -->
+    <div class="col-lg-4">
+      <div class="card card-glass p-4 mb-4">
+        <h4 class="font-outfit fw-bold mb-3">Search Blog</h4>
+        <form action="/blog/<%= post.slug %>" method="GET">
+          <div class="input-group">
+            <input type="text" name="q" class="form-control bg-transparent border-secondary text-light font-inter" placeholder="Keywords..." value="<%= searchQuery %>">
+            <button class="btn btn-warning" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+        </form>
+      </div>
+
+      <% if (related.length > 0) { %>
+        <div class="card card-glass p-4">
+          <h4 class="font-outfit fw-bold mb-4">Related Articles</h4>
+          <div class="d-flex flex-column gap-4">
+            <% related.forEach(rel => { %>
+              <div class="d-flex gap-3 align-items-start pb-3 border-bottom border-dark-subtle">
+                <img src="<%= rel.coverImage %>" class="rounded-2" alt="<%= rel.title %>" style="width: 80px; height: 60px; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1489533119213-66a5cd877091?auto=format&fit=crop&q=80&w=150'">
+                <div>
+                  <h6 class="font-outfit fw-bold mb-1"><a href="/blog/<%= rel.slug %>" class="text-light text-decoration-none hover-warning"><%= rel.title %></a></h6>
+                  <span class="text-muted small"><%= rel.category %></span>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,127 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card card-glass p-5 border-0">
+        <div class="text-center mb-4">
+          <i class="fa-solid fa-pen-fancy text-warning display-4 mb-2 animate-bounce"></i>
+          <h2 class="font-outfit fw-bold">Share Your Experience</h2>
+          <p class="text-muted">Help us grow and improve our services by providing detailed feedback.</p>
+        </div>
+
+        <form action="/reviews/write" method="POST">
+          <!-- Rating selection -->
+          <div class="mb-4 text-center">
+            <label class="form-label text-muted d-block small mb-2">How would you rate us? *</label>
+            <div class="d-inline-flex gap-3 fs-3 rating-stars-select">
+              <input type="radio" name="rating" id="star5" value="5" class="d-none" checked>
+              <label for="star5" class="star-label text-warning cursor-pointer"><i class="fa-solid fa-star"></i></label>
+              
+              <input type="radio" name="rating" id="star4" value="4" class="d-none">
+              <label for="star4" class="star-label text-warning cursor-pointer"><i class="fa-solid fa-star"></i></label>
+              
+              <input type="radio" name="rating" id="star3" value="3" class="d-none">
+              <label for="star3" class="star-label text-warning cursor-pointer"><i class="fa-solid fa-star"></i></label>
+              
+              <input type="radio" name="rating" id="star2" value="2" class="d-none">
+              <label for="star2" class="star-label text-warning cursor-pointer"><i class="fa-solid fa-star"></i></label>
+              
+              <input type="radio" name="rating" id="star1" value="1" class="d-none">
+              <label for="star1" class="star-label text-warning cursor-pointer"><i class="fa-solid fa-star"></i></label>
+            </div>
+            <div id="ratingText" class="text-warning mt-2 font-outfit fw-bold">5 Stars - Excellent!</div>
+          </div>
+
+          <div class="row g-3">
+            <!-- Review Title -->
+            <div class="col-12">
+              <label for="title" class="form-label text-muted small">Review Title</label>
+              <input type="text" class="form-control bg-transparent border-secondary text-light font-inter" id="title" name="title" placeholder="e.g. Best cold brew in Kolkata!">
+            </div>
+
+            <!-- Optional MenuItem link -->
+            <div class="col-md-6">
+              <label for="menuItem" class="form-label text-muted small">Link to Menu Item (Optional)</label>
+              <select name="menuItem" id="menuItem" class="form-select bg-transparent border-secondary text-light font-inter">
+                <option value="">-- Select Item --</option>
+                <% items.forEach(item => { %>
+                  <option value="<%= item._id %>" <%= preSelectedMenuItem === item._id.toString() ? 'selected' : '' %>><%= item.name %></option>
+                <% }) %>
+              </select>
+            </div>
+
+            <!-- Optional OrderId link -->
+            <div class="col-md-6">
+              <label for="orderId" class="form-label text-muted small">Link to Order ID (Optional)</label>
+              <select name="orderId" id="orderId" class="form-select bg-transparent border-secondary text-light font-inter">
+                <option value="">-- Select Order --</option>
+                <% orders.forEach(o => { %>
+                  <option value="<%= o._id %>" <%= preSelectedOrder === o._id.toString() ? 'selected' : '' %>><%= o.orderId %> (₹<%= o.total %>)</option>
+                <% }) %>
+              </select>
+            </div>
+
+            <!-- Review comment body -->
+            <div class="col-12">
+              <label for="comment" class="form-label text-muted small">Your Review comments *</label>
+              <textarea class="form-control bg-transparent border-secondary text-light font-inter" id="comment" name="comment" rows="5" required placeholder="Tell us what you liked or how we can improve..."></textarea>
+            </div>
+
+            <div class="col-12 mt-4 text-center">
+              <button type="submit" class="btn btn-warning px-5 py-2 rounded-pill fw-bold">Submit Review <i class="fa-solid fa-paper-plane ms-2"></i></button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.cursor-pointer { cursor: pointer; }
+.rating-stars-select label {
+  transition: transform 0.2s ease;
+}
+.rating-stars-select label:hover {
+  transform: scale(1.2);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const stars = document.querySelectorAll('.rating-stars-select input');
+  const labels = document.querySelectorAll('.rating-stars-select label');
+  const ratingText = document.getElementById('ratingText');
+
+  const ratingMeanings = {
+    '5': '5 Stars - Excellent!',
+    '4': '4 Stars - Very Good',
+    '3': '3 Stars - Average',
+    '2': '2 Stars - Poor',
+    '1': '1 Star - Terrible'
+  };
+
+  labels.forEach((label, idx) => {
+    label.addEventListener('click', () => {
+      // Set the radio checked
+      const radio = document.getElementById(label.getAttribute('for'));
+      radio.checked = true;
+      ratingText.textContent = ratingMeanings[radio.value];
+      
+      // Update visual stars
+      labels.forEach((l, lIdx) => {
+        const starIcon = l.querySelector('i');
+        if(lIdx >= idx) {
+          starIcon.className = 'fa-solid fa-star';
+        } else {
+          starIcon.className = 'fa-regular fa-star';
+        }
+      });
+    });
+  });
+});
+</script>
+
+<%- include('../partials/footer') %>

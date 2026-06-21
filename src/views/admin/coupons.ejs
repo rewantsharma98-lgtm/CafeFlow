@@ -1,0 +1,129 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row align-items-center mb-5">
+    <div class="col-md-6 text-center text-md-start">
+      <h1 class="font-outfit fw-bold mb-1">Manage Coupons</h1>
+      <p class="text-muted mb-0">Create and toggle discounts & festive offers.</p>
+    </div>
+    <div class="col-md-6 text-md-end mt-3 mt-md-0">
+      <button class="btn btn-warning rounded-pill px-4" data-bs-toggle="collapse" data-bs-target="#addCouponPanel">
+        <i class="fa-solid fa-plus me-1"></i> Create Coupon
+      </button>
+    </div>
+  </div>
+
+  <!-- Create Coupon Form collapse panel -->
+  <div class="collapse mb-4" id="addCouponPanel">
+    <div class="card card-glass p-4">
+      <h4 class="font-outfit fw-bold text-warning mb-3">Create New Coupon</h4>
+      <form action="/admin/coupons/add" method="POST">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label text-muted small">Coupon Code *</label>
+            <input type="text" name="code" class="form-control bg-transparent border-secondary text-light uppercase" placeholder="e.g. WELCOME50" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label text-muted small">Discount Type *</label>
+            <select name="discountType" class="form-select bg-dark border-secondary text-light" required>
+              <option value="flat">Flat Amount (₹)</option>
+              <option value="percentage">Percentage (%)</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label text-muted small">Discount Value *</label>
+            <input type="number" step="0.01" name="discountValue" class="form-control bg-transparent border-secondary text-light" placeholder="e.g. 50 or 15" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label text-muted small">Description</label>
+            <input type="text" name="description" class="form-control bg-transparent border-secondary text-light" placeholder="e.g. Get 15% off up to ₹100 on Puja Specials">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label text-muted small">Minimum Order Value (₹)</label>
+            <input type="number" step="0.01" name="minOrderValue" class="form-control bg-transparent border-secondary text-light" placeholder="e.g. 250" value="0">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label text-muted small">Max Discount Amount (₹)</label>
+            <input type="number" step="0.01" name="maxDiscountAmount" class="form-control bg-transparent border-secondary text-light" placeholder="e.g. 100">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label text-muted small">Expiry Date</label>
+            <input type="date" name="expiresAt" class="form-control bg-transparent border-secondary text-light">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label text-muted small d-block">Status</label>
+            <div class="form-check form-check-inline mt-2">
+              <input class="form-check-input" type="radio" name="isActive" value="true" id="statusActive" checked>
+              <label class="form-check-label text-light" for="statusActive">Active</label>
+            </div>
+            <div class="form-check form-check-inline mt-2">
+              <input class="form-check-input" type="radio" name="isActive" value="false" id="statusInactive">
+              <label class="form-check-label text-light" for="statusInactive">Inactive</label>
+            </div>
+          </div>
+          <div class="col-12 text-end">
+            <button type="button" class="btn btn-outline-light rounded-pill px-4 me-2" data-bs-toggle="collapse" data-bs-target="#addCouponPanel">Cancel</button>
+            <button type="submit" class="btn btn-warning rounded-pill px-4">Create Promo Code</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Coupon List Card -->
+  <div class="card card-glass p-4">
+    <% if (coupons && coupons.length > 0) { %>
+      <div class="table-responsive">
+        <table class="table table-glass align-middle">
+          <thead>
+            <tr>
+              <th>Coupon Code</th>
+              <th>Description</th>
+              <th>Discount Value</th>
+              <th>Min Order Value</th>
+              <th>Expiry Date</th>
+              <th>Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% coupons.forEach(coupon => { %>
+              <tr>
+                <td class="fw-bold text-warning font-outfit"><%= coupon.code %></td>
+                <td class="text-muted small"><%= coupon.description || '-' %></td>
+                <td class="fw-semibold text-light">
+                  <%= coupon.discountType === 'flat' ? `₹${coupon.discountValue}` : `${coupon.discountValue}%` %>
+                  <% if (coupon.maxDiscountAmount) { %>
+                    <span class="text-muted small d-block">Max: ₹<%= coupon.maxDiscountAmount %></span>
+                  <% } %>
+                </td>
+                <td>₹<%= coupon.minOrderValue %></td>
+                <td><%= coupon.expiresAt ? new Date(coupon.expiresAt).toLocaleDateString('en-IN', { dateStyle: 'medium' }) : 'Never' %></td>
+                <td>
+                  <span class="badge <%= coupon.isActive ? 'bg-success' : 'bg-danger' %> rounded-pill px-2.5 py-1 small">
+                    <%= coupon.isActive ? 'Active' : 'Inactive' %>
+                  </span>
+                </td>
+                <td class="text-end">
+                  <form action="/admin/coupons/delete/<%= coupon._id %>" method="POST" onsubmit="return confirm('Delete this promo code?');" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                      <i class="fa-solid fa-trash-can"></i> Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <div class="text-center py-5 text-muted">
+        <i class="fa-solid fa-tag display-4 mb-3 d-block text-warning opacity-50"></i>
+        <h5 class="text-muted mb-0">No coupon codes registered.</h5>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
